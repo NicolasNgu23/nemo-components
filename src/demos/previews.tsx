@@ -5,6 +5,7 @@ import { RisingWordmark } from '@/components/rising-wordmark'
 import { ScrollAccordion } from '@/components/scroll-accordion'
 import { CurvedCarousel } from '@/components/curved-carousel'
 import { LogoGrid } from '@/components/logo-grid'
+import { OdometerCounter } from '@/components/odometer-counter'
 import { ProjectList } from '@/components/project-list'
 import { ServiceList } from '@/components/service-list'
 import { TestimonialPile } from '@/components/testimonial-pile'
@@ -187,6 +188,22 @@ function CurvedCarouselPreview() {
   )
 }
 
+function OdometerCounterPreview() {
+  return (
+    <div className="grid h-full place-items-center px-6 text-center">
+      <div>
+        <OdometerCounter
+          value={3120}
+          suffix="+"
+          isReplayed
+          className="text-5xl font-semibold tracking-[-0.01em]"
+        />
+        <p className="mt-2 text-sm opacity-70">Avis positifs</p>
+      </div>
+    </div>
+  )
+}
+
 export const previews: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsPreview,
   'reveal-words': RevealWordsPreview,
@@ -197,4 +214,5 @@ export const previews: Record<string, ComponentType> = {
   'testimonial-pile': TestimonialPilePreview,
   'project-list': ProjectListPreview,
   'curved-carousel': CurvedCarouselPreview,
+  'odometer-counter': OdometerCounterPreview,
 }

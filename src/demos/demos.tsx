@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 
 import { CurvedCarousel } from '@/components/curved-carousel'
 import { LogoGrid } from '@/components/logo-grid'
+import { OdometerCounter } from '@/components/odometer-counter'
 import { ProjectList } from '@/components/project-list'
 import { RevealWords } from '@/components/reveal-words'
 import { RisingWordmark } from '@/components/rising-wordmark'
@@ -302,6 +303,30 @@ function CurvedCarouselDemo() {
   return <CurvedCarousel items={demoFeatured} />
 }
 
+function OdometerCounterDemo() {
+  const stats = [
+    { value: 48, prefix: '', suffix: '', label: 'Projets livrés' },
+    { value: 3120, prefix: '', suffix: '+', label: 'Avis positifs' },
+    { value: 125000, prefix: '', suffix: '\u00a0€', label: 'Chiffre généré' },
+  ]
+  return (
+    <div className="grid gap-12 py-24 text-center sm:grid-cols-3">
+      {stats.map((stat) => (
+        <div key={stat.label}>
+          <OdometerCounter
+            value={stat.value}
+            prefix={stat.prefix}
+            suffix={stat.suffix}
+            separator={stat.value >= 10000 ? '\u202f' : ','}
+            className="text-5xl font-semibold tracking-[-0.01em]"
+          />
+          <p className="mt-3 text-sm opacity-70">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export const demos: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsDemo,
   'reveal-words': RevealWordsDemo,
@@ -312,4 +337,5 @@ export const demos: Record<string, ComponentType> = {
   'testimonial-pile': TestimonialPileDemo,
   'project-list': ProjectListDemo,
   'curved-carousel': CurvedCarouselDemo,
+  'odometer-counter': OdometerCounterDemo,
 }

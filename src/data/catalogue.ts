@@ -157,4 +157,21 @@ export const items: CatalogueItem[] = [
       'Version CSS 3D sans dépendance, cartes plates là où l’original les bombe en WebGL.',
     ],
   },
+  {
+    name: 'odometer-counter',
+    title: 'Compteur à rouleaux',
+    description:
+      'Un chiffre clé qui monte jusqu’à sa valeur quand il arrive à l’écran. Chaque chiffre défile sur un rouleau, avec séparateur de milliers, et se floute selon sa vitesse.',
+    tags: ['Chiffres', 'Apparition', 'Flou'],
+    origin: {
+      label: 'Démo Framer, compteur « Separator + Motion Blur »',
+      url: 'https://incomparable-customer-779271.framer.app/',
+    },
+    values: [
+      'Une colonne par chiffre, dix chiffres empilés et masqués, décalés de −5 à 5 hauteurs pour que le rouleau boucle.',
+      'Retenue de compteur kilométrique, une colonne ne tourne que pendant le passage de 9 à 0 de celle de droite.',
+      'Flou vertical proportionnel à la vitesse de chaque colonne, plafonné à 5 px, nul à l’arrêt.',
+      'Montée en 2,6 s, courbe expo.out, déclenchée une fois quand 30 % du nombre est visible. Valeur finale directe si l’appareil désactive les animations.',
+    ],
+  },
 ]
