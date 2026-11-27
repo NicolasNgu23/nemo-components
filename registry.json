@@ -215,6 +215,24 @@
           "target": "@lib/odometer.ts"
         }
       ]
+    },
+    {
+      "name": "slim-scrollbar",
+      "type": "registry:component",
+      "title": "Barre de défilement fine",
+      "description": "Un cadre qui défile avec un trait de 2 px au bord droit, qu'on peut aussi attraper.",
+      "files": [
+        {
+          "path": "registry/components/slim-scrollbar.tsx",
+          "type": "registry:component",
+          "target": "@components/slim-scrollbar.tsx"
+        },
+        {
+          "path": "registry/lib/scroll-thumb.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-thumb.ts"
+        }
+      ]
     }
   ]
 }

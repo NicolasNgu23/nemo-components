@@ -174,4 +174,22 @@ export const items: CatalogueItem[] = [
       'Montée en 2,6 s, courbe expo.out, déclenchée une fois quand 30 % du nombre est visible. Valeur finale directe si l’appareil désactive les animations.',
     ],
   },
+  {
+    name: 'slim-scrollbar',
+    title: 'Barre de défilement fine',
+    description:
+      'Un cadre qui défile avec sa propre barre, un trait bleu de 2 px collé au bord droit. Le trait garde la taille de la part visible, suit le contenu sans retard et se laisse attraper.',
+    tags: ['Défilement', 'Barre', 'Glisser'],
+    origin: {
+      label: 'Framer Marketplace, « Custom Scroll Bar » d’Andreas Vasiliou',
+      url: 'https://www.framer.com/marketplace/components/custom-scroll-bar/',
+    },
+    values: [
+      'Trait de 2 px aux bouts arrondis, à 5 px du bord droit, halo bleu de 4 px.',
+      'Piste en retrait de 14 px en haut et en bas, curseur à la taille de la part visible (environ un tiers pour trois écrans de contenu).',
+      'Position liée au défilement, sans lissage ni retard.',
+      'Quand le trackpad tire au-delà du bord, le trait se tasse de 25 % du dépassement contre ce bord.',
+      'Barre native masquée, défilement au clavier et à la molette conservé. Rien n’est animé en dehors du défilement lui-même.',
+    ],
+  },
 ]

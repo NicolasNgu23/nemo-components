@@ -8,6 +8,7 @@ import { RevealWords } from '@/components/reveal-words'
 import { RisingWordmark } from '@/components/rising-wordmark'
 import { ScrollAccordion } from '@/components/scroll-accordion'
 import { ServiceList } from '@/components/service-list'
+import { SlimScrollbar } from '@/components/slim-scrollbar'
 import { StackedCards } from '@/components/stacked-cards'
 import { TestimonialPile } from '@/components/testimonial-pile'
 
@@ -327,6 +328,28 @@ function OdometerCounterDemo() {
   )
 }
 
+const scrollSections = ['Découverte', 'Maquette', 'Mise en ligne']
+
+function SlimScrollbarDemo() {
+  return (
+    <div className="py-16">
+      <SlimScrollbar
+        label="Les étapes du projet"
+        className="mx-auto aspect-[12/7] w-full max-w-[1200px] rounded-[24px] bg-[#ccccca]"
+      >
+        {scrollSections.map((title, index) => (
+          <section
+            key={title}
+            className={`grid aspect-[12/7] place-items-center text-[clamp(2.5rem,8vw,6.5rem)] leading-none tracking-[-0.02em] text-[#0b3ee9] ${index > 0 ? 'border-t border-[#0b3ee9]/40' : ''}`}
+          >
+            <h3>{title}</h3>
+          </section>
+        ))}
+      </SlimScrollbar>
+    </div>
+  )
+}
+
 export const demos: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsDemo,
   'reveal-words': RevealWordsDemo,
@@ -338,4 +361,5 @@ export const demos: Record<string, ComponentType> = {
   'project-list': ProjectListDemo,
   'curved-carousel': CurvedCarouselDemo,
   'odometer-counter': OdometerCounterDemo,
+  'slim-scrollbar': SlimScrollbarDemo,
 }

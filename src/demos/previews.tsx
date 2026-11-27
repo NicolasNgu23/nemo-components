@@ -8,6 +8,7 @@ import { LogoGrid } from '@/components/logo-grid'
 import { OdometerCounter } from '@/components/odometer-counter'
 import { ProjectList } from '@/components/project-list'
 import { ServiceList } from '@/components/service-list'
+import { SlimScrollbar } from '@/components/slim-scrollbar'
 import { TestimonialPile } from '@/components/testimonial-pile'
 
 const miniCards = ['01', '02', '03']
@@ -204,6 +205,27 @@ function OdometerCounterPreview() {
   )
 }
 
+function SlimScrollbarPreview() {
+  return (
+    <div className="grid h-full place-items-center p-6">
+      <SlimScrollbar
+        label="Aperçu de la barre de défilement"
+        insetY={8}
+        className="aspect-[12/7] w-full rounded-xl bg-[#ccccca]"
+      >
+        {['01', '02', '03'].map((number, index) => (
+          <section
+            key={number}
+            className={`grid aspect-[12/7] place-items-center text-4xl text-[#0b3ee9] ${index > 0 ? 'border-t border-[#0b3ee9]/40' : ''}`}
+          >
+            {number}
+          </section>
+        ))}
+      </SlimScrollbar>
+    </div>
+  )
+}
+
 export const previews: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsPreview,
   'reveal-words': RevealWordsPreview,
@@ -215,4 +237,5 @@ export const previews: Record<string, ComponentType> = {
   'project-list': ProjectListPreview,
   'curved-carousel': CurvedCarouselPreview,
   'odometer-counter': OdometerCounterPreview,
+  'slim-scrollbar': SlimScrollbarPreview,
 }
