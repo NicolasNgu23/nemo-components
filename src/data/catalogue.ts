@@ -144,17 +144,17 @@ export const items: CatalogueItem[] = [
     name: 'curved-carousel',
     title: 'Carrousel courbé',
     description:
-      'Un carrousel plein écran pour mettre des projets à la une. Les visuels tournent sur un cylindre vu de l’intérieur, la couleur de fond et le titre changent avec eux. Flèches, vignettes et glisser à la souris.',
-    tags: ['Carrousel', '3D', 'Glisser'],
+      'Un carrousel plein écran pour mettre des projets à la une. Les visuels sont bombés sur un cylindre vu de l’intérieur et défilent seuls toutes les 6 s, la couleur de fond et le titre changent avec eux. Flèches, vignettes et glisser à la souris.',
+    tags: ['Carrousel', '3D', 'Défilement automatique'],
     origin: {
       label: 'apechain.com, bloc « Hot games » (enregistrement d’écran)',
       url: 'https://apechain.com/',
     },
     values: [
-      'Au clic, fond et titre changent tout de suite, les cartes tournent en 1,4 s, courbe expo.out (90 % du trajet en 0,45 s).',
-      'Cartes sur l’intérieur d’un cylindre, 40 degrés entre deux cartes, la carte active avancée devant ses voisines, l’ensemble penché de 3 degrés.',
+      'Défilement automatique toutes les 6 s, la barre de la vignette active se remplit en 5 s après la rotation. Arrêt pendant un glisser ou quand le clavier est dans le carrousel.',
+      'Au changement, fond et titre changent tout de suite, les cartes tournent en 1,4 s, courbe expo.out (90 % du trajet en 0,45 s).',
+      'Chaque visuel est découpé en 20 bandes posées sur le cylindre, ce qui le bombe sans WebGL. 40 degrés entre deux cartes, l’ensemble penché de 3 degrés.',
       'Un glisser au-delà d’une demi-carte ou un coup sec change de carte, jamais plus d’une à la fois.',
-      'Version CSS 3D sans dépendance, cartes plates là où l’original les bombe en WebGL.',
     ],
   },
   {

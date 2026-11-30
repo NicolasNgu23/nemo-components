@@ -1,7 +1,7 @@
-import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 
-import { cardOffset, snapPosition } from '@/lib/carousel-ring'
+import { arcDegrees, cardOffset, snapPosition, stripAngles } from '@/lib/carousel-ring'
 
 export type CurvedCarouselItem = {
   title: string
@@ -10,8 +10,8 @@ export type CurvedCarouselItem = {
   tag?: string
   href?: string
   cta?: string
-  visual: ReactNode
-  thumbnail?: ReactNode
+  image: string
+  thumbnail?: string
   tone: string
 }
 
@@ -23,13 +23,22 @@ type CurvedCarouselProps = {
 
 const stepDeg = 40
 // La carte active avance vers la caméra pour passer devant ses voisines, qui restent sur le cylindre.
-const activeLiftCqw = 22
+const activeLiftCqw = 6
 const settle = 'duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+const radiusCqw = 70
+const cardWidthCqw = 66
+const cardHeightCqw = cardWidthCqw / 1.6
+const strips = 20
+const stripWidthCqw = cardWidthCqw / strips
+// Mesuré sur l'original : la barre de la vignette se remplit 5 s, après la seconde que prend la rotation.
+const autoplayDelayMs = 1000
+const autoplayFillMs = 5000
 
 type Drag = { x: number; start: number; lastX: number; lastT: number; velocity: number }
 
-// Les cartes sont posées sur l'intérieur d'un cylindre, la caméra au centre : celles des côtés se
-// rapprochent et grossissent vers les bords de l'écran.
+// Les cartes épousent l'intérieur d'un cylindre, la caméra au centre : chaque visuel est découpé en
+// bandes verticales posées une à une sur le cercle, ce qui le bombe sans WebGL. Le carrousel avance
+// seul toutes les 6 s, et s'arrête pendant un glisser ou quand le clavier est dedans.
 export function CurvedCarousel({
   items,
   label = 'Projets à la une',
@@ -38,6 +47,7 @@ export function CurvedCarousel({
   const count = items.length
   const [position, setPosition] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
+  const [hasFocusInside, setHasFocusInside] = useState(false)
   const drag = useRef<Drag | null>(null)
   const stage = useRef<HTMLDivElement>(null)
   const active = ((Math.round(position) % count) + count) % count
@@ -80,16 +90,26 @@ export function CurvedCarousel({
     setPosition(snapPosition(d.start, (d.x - event.clientX) * cardsPerPixel(), d.velocity))
   }
 
+  const isPaused = isDragging || hasFocusInside
+  const progressStyle = {
+    animation: `curved-carousel-progress ${autoplayFillMs}ms linear ${autoplayDelayMs}ms both`,
+    animationPlayState: isPaused ? 'paused' : 'running',
+  }
+
   return (
     <section
       aria-roledescription="carrousel"
       aria-label={label}
       className="relative isolate h-[clamp(34rem,62.5vw,56rem)] overflow-hidden text-white transition-colors duration-700"
       style={{ backgroundColor: current.tone }}
+      onFocus={() => setHasFocusInside(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocusInside(false)
+      }}
     >
       <style href="curved-carousel" precedence="default">
         {
-          '@keyframes curved-carousel-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}'
+          '@keyframes curved-carousel-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes curved-carousel-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}'
         }
       </style>
       <div
@@ -106,29 +126,37 @@ export function CurvedCarousel({
         <div className="absolute inset-0 [transform-style:preserve-3d] [transform:rotateZ(-3deg)_translateZ(62cqw)]">
           {items.map((item, index) => {
             const offset = cardOffset(index, position, count)
-            const isVisible = Math.abs(offset) <= 1.5
-            const style = {
-              transform: `rotateY(${-offset * stepDeg}deg) translateZ(${-70 + Math.max(0, 1 - Math.abs(offset)) * activeLiftCqw}cqw)`,
-              opacity: isVisible ? 1 : 0,
-            } as CSSProperties
-            return (
+            const radius = radiusCqw - Math.max(0, 1 - Math.abs(offset)) * activeLiftCqw
+            const angles = stripAngles(offset * stepDeg, arcDegrees(cardWidthCqw, radius), strips)
+            return angles.map((angle, strip) => (
               <div
-                key={item.title}
-                aria-hidden={index !== active}
-                className={`absolute top-[14%] left-[17%] aspect-[1.6] w-[66%] overflow-hidden rounded-[2px] shadow-[0_30px_80px_rgb(0_0_0/0.35)] [backface-visibility:hidden] *:pointer-events-none *:size-full *:object-cover motion-reduce:transition-none ${
+                key={`${item.title}-${strip}`}
+                aria-hidden="true"
+                className={`absolute top-[14%] left-[calc(50%-1.68cqw)] h-[41.25cqw] w-[3.36cqw] [backface-visibility:hidden] motion-reduce:transition-none ${
                   isDragging
                     ? 'transition-[opacity] duration-300'
                     : `transition-[transform,opacity] ${settle}`
                 }`}
-                style={style}
-              >
-                {item.visual}
-              </div>
-            )
+                style={{
+                  transform: `rotateY(${-angle}deg) translateZ(${-radius}cqw)`,
+                  opacity: Math.abs(offset) <= 1.5 ? 1 : 0,
+                  backgroundImage: `url("${item.image}")`,
+                  backgroundSize: `${cardWidthCqw}cqw ${cardHeightCqw}cqw`,
+                  backgroundPosition: `${-strip * stripWidthCqw}cqw 0`,
+                }}
+              />
+            ))
           })}
         </div>
       </div>
 
+      <span
+        key={`timer-${position}`}
+        aria-hidden="true"
+        className="pointer-events-none absolute size-0 opacity-0 motion-reduce:hidden"
+        style={progressStyle}
+        onAnimationEnd={() => step(1)}
+      />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-8 px-[clamp(1.5rem,10vw,9.5rem)] pb-[clamp(2rem,4vw,3.5rem)] max-md:pb-24">
         <div
           key={active}
@@ -170,13 +198,21 @@ export function CurvedCarousel({
                 aria-label={`Voir ${item.title}`}
                 aria-current={index === active}
                 onClick={() => goTo(index)}
-                className={`relative size-12 cursor-pointer overflow-hidden rounded-[8px] border-2 transition-[border-color,opacity] duration-300 *:size-full *:object-cover ${
+                className={`relative size-12 cursor-pointer overflow-hidden rounded-[8px] border-2 bg-cover bg-center transition-[border-color,opacity] duration-300 ${
                   index === active
                     ? 'border-white'
                     : 'border-transparent opacity-70 hover:opacity-100'
                 }`}
+                style={{ backgroundImage: `url("${item.thumbnail ?? item.image}")` }}
               >
-                {item.thumbnail ?? item.visual}
+                {index === active && (
+                  <span
+                    key={position}
+                    aria-hidden="true"
+                    className="absolute bottom-1.5 left-1.5 h-[2px] w-[calc(100%-0.75rem)] origin-left bg-white motion-reduce:hidden"
+                    style={progressStyle}
+                  />
+                )}
               </button>
             ))}
           </div>

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { cardOffset, snapPosition } from '@/lib/carousel-ring'
+import { arcDegrees, cardOffset, snapPosition, stripAngles } from '@/lib/carousel-ring'
 
 describe('cardOffset', () => {
   test('la carte active est au centre', () => {
@@ -65,5 +65,32 @@ describe('snapPosition', () => {
     const veryFastVelocity = 9
 
     expect(snapPosition(start, shortDrag, veryFastVelocity)).toBe(4)
+  })
+})
+
+describe('stripAngles', () => {
+  test('les bandes d’une carte se répartissent de part et d’autre de son angle', () => {
+    const cardAngle = 0
+    const arcDeg = 40
+    const strips = 4
+
+    expect(stripAngles(cardAngle, arcDeg, strips)).toEqual([-15, -5, 5, 15])
+  })
+
+  test('une carte tournée garde la même courbure autour de son nouvel angle', () => {
+    const cardAngle = 30
+    const arcDeg = 20
+    const strips = 2
+
+    expect(stripAngles(cardAngle, arcDeg, strips)).toEqual([25, 35])
+  })
+})
+
+describe('arcDegrees', () => {
+  test('l’arc couvre la largeur de la carte sur le cercle de son rayon', () => {
+    const width = 70
+    const radius = 70
+
+    expect(Math.round(arcDegrees(width, radius))).toBe(57)
   })
 })

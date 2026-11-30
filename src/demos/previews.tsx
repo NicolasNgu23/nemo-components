@@ -175,13 +175,7 @@ function CurvedCarouselPreview() {
             title: ['Olive Chicken', 'Nemo Job', 'Café Brume', 'Atelier Verre', 'Onde'][index]!,
             description: 'Exemple',
             tone: `hsl(${hue} 40% 32%)`,
-            visual: (
-              <div
-                style={{
-                  background: `linear-gradient(135deg, hsl(${hue} 55% 30%), hsl(${hue + 50} 70% 10%))`,
-                }}
-              />
-            ),
+            image: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 10"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="hsl(${hue} 55% 32%)"/><stop offset="1" stop-color="hsl(${hue + 50} 70% 10%)"/></linearGradient></defs><rect width="16" height="10" fill="url(#g)"/></svg>`)}`,
           }))}
         />
       </div>

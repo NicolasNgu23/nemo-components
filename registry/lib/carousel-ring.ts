@@ -12,3 +12,13 @@ export function snapPosition(start: number, drag: number, velocity: number) {
   if (Math.abs(velocity) >= flickVelocity) return start + Math.sign(velocity)
   return start + Math.max(-1, Math.min(1, Math.round(drag)))
 }
+
+export function arcDegrees(width: number, radius: number) {
+  return (width / radius) * (180 / Math.PI)
+}
+
+// Angle du centre de chaque bande verticale, pour qu'une carte épouse le cylindre au lieu d'y être
+// posée à plat.
+export function stripAngles(cardAngle: number, arcDeg: number, strips: number) {
+  return Array.from({ length: strips }, (_, index) => cardAngle + ((index + 0.5) / strips - 0.5) * arcDeg)
+}
