@@ -3,6 +3,8 @@ import type { ComponentType } from 'react'
 import { CurvedCarousel } from '@/components/curved-carousel'
 import { LogoGrid } from '@/components/logo-grid'
 import { OdometerCounter } from '@/components/odometer-counter'
+import { OrbitTestimonials } from '@/components/orbit-testimonials'
+import { orbitReviews } from '@site/data/orbit-reviews'
 import { ProjectList } from '@/components/project-list'
 import { RevealWords } from '@/components/reveal-words'
 import { RisingWordmark } from '@/components/rising-wordmark'
@@ -354,6 +356,10 @@ function SlimScrollbarDemo() {
   )
 }
 
+function OrbitTestimonialsDemo() {
+  return <OrbitTestimonials items={orbitReviews} />
+}
+
 export const demos: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsDemo,
   'reveal-words': RevealWordsDemo,
@@ -365,5 +371,6 @@ export const demos: Record<string, ComponentType> = {
   'project-list': ProjectListDemo,
   'curved-carousel': CurvedCarouselDemo,
   'odometer-counter': OdometerCounterDemo,
+  'orbit-testimonials': OrbitTestimonialsDemo,
   'slim-scrollbar': SlimScrollbarDemo,
 }

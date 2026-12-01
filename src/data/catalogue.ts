@@ -192,4 +192,21 @@ export const items: CatalogueItem[] = [
       'Barre native masquée, défilement au clavier et à la molette conservé. Rien n’est animé en dehors du défilement lui-même.',
     ],
   },
+  {
+    name: 'orbit-testimonials',
+    title: 'Avis en orbite',
+    description:
+      'Des avis clients posés sur un grand arc. L’avis actif trône en haut, flèches, clic sur un visage ou flèches du clavier font tourner tout l’arc d’un cran. Chaque avis a sa couleur, qui teinte le halo, le badge de résultat et le trait entre les flèches, et sa citation apparaît mot à mot.',
+    tags: ['Avis', 'Carrousel', 'Arc'],
+    origin: {
+      label: 'Composant de témoignages Framer (enregistrement d’écran)',
+      url: 'https://www.framer.com/marketplace/',
+    },
+    values: [
+      'Douze visages sur un cercle de rayon 46 % de la largeur, le premier voisin à 29 degrés du sommet pour loger les flèches, puis un tous les 13 degrés.',
+      'Rotation de l’arc en 500 ms, courbe cubic-bezier(0.22, 1, 0.36, 1), le visage actif passe de 56 % à 100 % de sa taille.',
+      'Visages du bas de l’arc à 45 % puis 0 d’opacité, nom en bulle noire au survol.',
+      'Citation mot à mot, flou de 6 px et 4 px de montée qui disparaissent en 500 ms, 35 ms entre deux mots. Halo de couleur en fondu sur 700 ms.',
+    ],
+  },
 ]

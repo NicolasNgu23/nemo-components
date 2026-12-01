@@ -6,6 +6,8 @@ import { ScrollAccordion } from '@/components/scroll-accordion'
 import { CurvedCarousel } from '@/components/curved-carousel'
 import { LogoGrid } from '@/components/logo-grid'
 import { OdometerCounter } from '@/components/odometer-counter'
+import { OrbitTestimonials } from '@/components/orbit-testimonials'
+import { orbitReviews } from '@site/data/orbit-reviews'
 import { ProjectList } from '@/components/project-list'
 import { ServiceList } from '@/components/service-list'
 import { SlimScrollbar } from '@/components/slim-scrollbar'
@@ -220,6 +222,10 @@ function SlimScrollbarPreview() {
   )
 }
 
+function OrbitTestimonialsPreview() {
+  return <OrbitTestimonials items={orbitReviews} className="h-full rounded-none" />
+}
+
 export const previews: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsPreview,
   'reveal-words': RevealWordsPreview,
@@ -231,5 +237,6 @@ export const previews: Record<string, ComponentType> = {
   'project-list': ProjectListPreview,
   'curved-carousel': CurvedCarouselPreview,
   'odometer-counter': OdometerCounterPreview,
+  'orbit-testimonials': OrbitTestimonialsPreview,
   'slim-scrollbar': SlimScrollbarPreview,
 }

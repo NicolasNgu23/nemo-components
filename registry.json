@@ -233,6 +233,25 @@
           "target": "@lib/scroll-thumb.ts"
         }
       ]
+    },
+    {
+      "name": "orbit-testimonials",
+      "type": "registry:component",
+      "title": "Avis en orbite",
+      "description": "Des avis clients posés sur un grand arc qui tourne d'un cran à chaque changement, avec une couleur par avis et la citation qui apparaît mot à mot.",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/components/orbit-testimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/orbit-testimonials.tsx"
+        },
+        {
+          "path": "registry/lib/orbit-slot.ts",
+          "type": "registry:lib",
+          "target": "@lib/orbit-slot.ts"
+        }
+      ]
     }
   ]
 }
