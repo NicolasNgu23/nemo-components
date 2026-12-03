@@ -246,4 +246,25 @@ export const items: CatalogueItem[] = [
       'Sans mouvement si l’appareil désactive les animations, seuls les fondus restent.',
     ],
   },
+  {
+    name: 'celebration-loader',
+    title: 'Chargement qui fait la fête',
+    description:
+      'Une scène de chargement en deux temps. Une illustration, un libellé dont les points s’éteignent et se rallument, et une barre qui avance par paliers. À 100 %, un balayage vert recouvre la barre, l’illustration rétrécit dans un flou, celle de la réussite surgit entourée de confettis et le libellé se réécrit lettre par lettre.',
+    tags: ['Chargement', 'Barre de progression', 'Confettis'],
+    origin: {
+      label: 'dribbble.com, « Loading animation »',
+      url: 'https://dribbble.com/shots/25404817-Loading-animation',
+    },
+    values: [
+      'Cycle mesuré de 14,85 s à 30 images par seconde. Barre vide 4,35 s, mi-course jusqu’à 9,9 s, pleine jusqu’à 14,35 s.',
+      'Chaque palier remplit la barre en 750 ms, courbe ease-in-out.',
+      'Balayage vert de gauche à droite en 550 ms, courbe ease-out cubique, lancé 450 ms après le dernier palier. L’extrémité droite reste carrée.',
+      'Illustration qui sort en scale 0,2 et flou 12 px en 140 ms dès le début du balayage, puis celle de la réussite entre de 0,3 à 1,06 puis 1 en 400 ms.',
+      'Lettres qui montent de leur ligne de base, 200 ms chacune, 70 ms d’écart au chargement et 45 ms à la réussite.',
+      'Points qui s’éteignent puis se rallument de gauche à droite toutes les 1,67 s.',
+      'Sortie : la barre se vide par la gauche en 450 ms linéaires, les lettres partent de droite à gauche avec 60 ms d’écart, l’illustration rétrécit en 350 ms.',
+      'Sans mouvement si l’appareil désactive les animations, seuls les fondus restent.',
+    ],
+  },
 ]

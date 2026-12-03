@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ComponentType } from 'react'
 
 import { BloomingLogo } from '@/components/blooming-logo'
+import { CelebrationScene } from '@site/demos/celebration-scene'
 import { RevealWords } from '@/components/reveal-words'
 import { RisingWordmark } from '@/components/rising-wordmark'
 import { ScrollAccordion } from '@/components/scroll-accordion'
@@ -251,7 +252,8 @@ function StatSwapPreview() {
       setProgress((1.5 + ((now - start) / 1000) * 1.2) % length)
       frame = requestAnimationFrame(tick)
     }
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame = requestAnimationFrame(tick)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
   }, [])
   return (
@@ -264,6 +266,16 @@ function StatSwapPreview() {
         >
           <GlassBadge />
         </StatSwap>
+      </div>
+    </div>
+  )
+}
+
+function CelebrationLoaderPreview() {
+  return (
+    <div className="grid h-full place-items-center overflow-hidden bg-white">
+      <div className="w-[200%] origin-center [zoom:0.5]">
+        <CelebrationScene stageClassName="h-[15rem]" />
       </div>
     </div>
   )
@@ -284,4 +296,5 @@ export const previews: Record<string, ComponentType> = {
   'slim-scrollbar': SlimScrollbarPreview,
   'blooming-logo': BloomingLogoPreview,
   'stat-swap': StatSwapPreview,
+  'celebration-loader': CelebrationLoaderPreview,
 }

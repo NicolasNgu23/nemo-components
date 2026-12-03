@@ -2,6 +2,7 @@ import { RotateCcwIcon } from 'lucide-react'
 import { useState, type ComponentType } from 'react'
 
 import { BloomingLogo } from '@/components/blooming-logo'
+import { CelebrationScene } from '@site/demos/celebration-scene'
 import { CurvedCarousel } from '@/components/curved-carousel'
 import { LogoGrid } from '@/components/logo-grid'
 import { OdometerCounter } from '@/components/odometer-counter'
@@ -385,9 +386,20 @@ function BloomingLogoDemo() {
 function StatSwapDemo() {
   return (
     <div className="-mx-5 py-0 md:-mx-12">
-      <StatSwap {...statSwapContent} className="bg-[linear-gradient(180deg,#0b2230_0%,#14485a_100%)] text-white">
+      <StatSwap
+        {...statSwapContent}
+        className="bg-[linear-gradient(180deg,#0b2230_0%,#14485a_100%)] text-white"
+      >
         <GlassBadge />
       </StatSwap>
+    </div>
+  )
+}
+
+function CelebrationLoaderDemo() {
+  return (
+    <div className="grid aspect-[4/3] place-items-center overflow-hidden rounded-[24px] bg-white px-6 shadow-[0_1px_0_rgb(0_0_0/0.04)]">
+      <CelebrationScene />
     </div>
   )
 }
@@ -407,4 +419,5 @@ export const demos: Record<string, ComponentType> = {
   'slim-scrollbar': SlimScrollbarDemo,
   'blooming-logo': BloomingLogoDemo,
   'stat-swap': StatSwapDemo,
+  'celebration-loader': CelebrationLoaderDemo,
 }

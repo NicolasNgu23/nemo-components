@@ -289,6 +289,24 @@
           "target": "@lib/stat-swap.ts"
         }
       ]
+    },
+    {
+      "name": "celebration-loader",
+      "type": "registry:component",
+      "title": "Chargement qui fait la fête",
+      "description": "Une barre de chargement par paliers qui se termine en fête : balayage vert, illustration qui change dans un flou, confettis et libellé réécrit lettre par lettre.",
+      "files": [
+        {
+          "path": "registry/components/celebration-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/celebration-loader.tsx"
+        },
+        {
+          "path": "registry/lib/celebration-loader.ts",
+          "type": "registry:lib",
+          "target": "@lib/celebration-loader.ts"
+        }
+      ]
     }
   ]
 }
