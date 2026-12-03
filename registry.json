@@ -252,6 +252,25 @@
           "target": "@lib/orbit-slot.ts"
         }
       ]
+    },
+    {
+      "name": "blooming-logo",
+      "type": "registry:component",
+      "title": "Logo qui éclot",
+      "description": "Six points en anneau qui se referment en hexagone, éclosent en symbole, puis le symbole glisse et découvre le nom.",
+      "registryDependencies": ["https://nemo-components.vercel.app/r/use-in-view.json"],
+      "files": [
+        {
+          "path": "registry/components/blooming-logo.tsx",
+          "type": "registry:component",
+          "target": "@components/blooming-logo.tsx"
+        },
+        {
+          "path": "registry/lib/bloom-timeline.ts",
+          "type": "registry:lib",
+          "target": "@lib/bloom-timeline.ts"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,7 @@
-import type { ComponentType } from 'react'
+import { RotateCcwIcon } from 'lucide-react'
+import { useState, type ComponentType } from 'react'
 
+import { BloomingLogo } from '@/components/blooming-logo'
 import { CurvedCarousel } from '@/components/curved-carousel'
 import { LogoGrid } from '@/components/logo-grid'
 import { OdometerCounter } from '@/components/odometer-counter'
@@ -360,6 +362,23 @@ function OrbitTestimonialsDemo() {
   return <OrbitTestimonials items={orbitReviews} />
 }
 
+function BloomingLogoDemo() {
+  const [round, setRound] = useState(0)
+  return (
+    <div className="relative grid aspect-[16/9] place-items-center overflow-hidden rounded-[24px] bg-[#090909] @container">
+      <BloomingLogo key={round} name="Nemo Studio" size="10.625cqw" isReplayed />
+      <button
+        type="button"
+        onClick={() => setRound((value) => value + 1)}
+        className="absolute right-4 bottom-4 flex cursor-pointer items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm text-white/80 transition-colors hover:bg-white/20"
+      >
+        <RotateCcwIcon className="size-4" aria-hidden="true" />
+        Rejouer
+      </button>
+    </div>
+  )
+}
+
 export const demos: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsDemo,
   'reveal-words': RevealWordsDemo,
@@ -373,4 +392,5 @@ export const demos: Record<string, ComponentType> = {
   'odometer-counter': OdometerCounterDemo,
   'orbit-testimonials': OrbitTestimonialsDemo,
   'slim-scrollbar': SlimScrollbarDemo,
+  'blooming-logo': BloomingLogoDemo,
 }

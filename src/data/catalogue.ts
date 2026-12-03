@@ -209,4 +209,21 @@ export const items: CatalogueItem[] = [
       'Citation mot à mot, flou de 6 px et 4 px de montée qui disparaissent en 500 ms, 35 ms entre deux mots. Halo de couleur en fondu sur 700 ms.',
     ],
   },
+  {
+    name: 'blooming-logo',
+    title: 'Logo qui éclot',
+    description:
+      'Une intro de marque. Six points s’allument en spirale et tournent en anneau, se referment en un petit hexagone qui éclot en symbole, puis le symbole glisse sur le côté en découvrant le nom de dessous.',
+    tags: ['Logo', 'Intro', 'Apparition'],
+    origin: {
+      label: 'Concept d’animation de logo sur Dribbble (vidéo)',
+      url: 'https://dribbble.com/shots/21478632-OpenAI-Logo-Animation-Concept',
+    },
+    values: [
+      'Anneau ouvert en 500 ms (easeOutCubic) jusqu’à 0,82 fois la largeur du symbole, points de 0,35 fois, lancés tous les 78 ms, 500 ms en easeOutQuad.',
+      'Rotation horaire qui ralentit de 155 à 96 degrés par seconde, le dernier point reste 19 % plus gros.',
+      'Fermeture en 550 ms vers un hexagone plein, qui gonfle 200 ms puis éclot en 380 ms, cubic-bezier(0, 0, 0, 1), en se dépliant d’un tiers de tour.',
+      'Glissement du symbole et du nom en miroir sur 1 380 ms, cubic-bezier(0.6, 0, 0, 1), le nom masqué tant qu’il est sous le symbole. 5,2 s en tout.',
+    ],
+  },
 ]

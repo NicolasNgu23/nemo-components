@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 
+import { BloomingLogo } from '@/components/blooming-logo'
 import { RevealWords } from '@/components/reveal-words'
 import { RisingWordmark } from '@/components/rising-wordmark'
 import { ScrollAccordion } from '@/components/scroll-accordion'
@@ -226,6 +227,14 @@ function OrbitTestimonialsPreview() {
   return <OrbitTestimonials items={orbitReviews} className="h-full rounded-none" />
 }
 
+function BloomingLogoPreview() {
+  return (
+    <div className="grid h-full place-items-center bg-[#090909] @container">
+      <BloomingLogo name="Nemo Studio" size="12cqw" isReplayed />
+    </div>
+  )
+}
+
 export const previews: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsPreview,
   'reveal-words': RevealWordsPreview,
@@ -239,4 +248,5 @@ export const previews: Record<string, ComponentType> = {
   'odometer-counter': OdometerCounterPreview,
   'orbit-testimonials': OrbitTestimonialsPreview,
   'slim-scrollbar': SlimScrollbarPreview,
+  'blooming-logo': BloomingLogoPreview,
 }
