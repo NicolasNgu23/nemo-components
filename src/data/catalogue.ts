@@ -226,4 +226,24 @@ export const items: CatalogueItem[] = [
       'Glissement du symbole et du nom en miroir sur 1 380 ms, cubic-bezier(0.6, 0, 0, 1), le nom masqué tant qu’il est sous le symbole. 5,2 s en tout.',
     ],
   },
+  {
+    name: 'stat-swap',
+    title: 'Chiffres qui se relaient',
+    description:
+      'Une scène qui reste collée en haut de l’écran. Le titre monte ligne à ligne, puis des groupes de chiffres se relaient à droite : un trait se dessine, l’intitulé et la valeur sortent de sous leur ligne, puis un fondu passe au groupe suivant.',
+    tags: ['Défilement', 'Chiffres', 'Sticky'],
+    origin: {
+      label: 'polpharmabiologics.com, section « What we do »',
+      url: 'https://www.polpharmabiologics.com/',
+    },
+    values: [
+      'Tout suit le défilement sans lissage, à l’aller comme au retour. Durées en hauteurs d’écran défilées.',
+      'Surtitre puis lignes du titre qui montent de 110 % en power4.out sur 0,52 écran, 0,0625 écran d’écart.',
+      'Trait de chaque chiffre en scaleX de 0 à 1, power3.out sur 0,65 écran, 0,063 écran d’écart entre chiffres.',
+      'Intitulé 0,2 écran puis valeur 0,262 écran après le trait, montée de 110 % en power4.out sur 0,52 écran, 0,131 écran d’écart entre chiffres.',
+      'Fondu croisé entre groupes en power3.inOut sur 0,23 écran, 1,72 écran d’un groupe au suivant.',
+      'Sortie : le titre remonte de 110 % et le dernier groupe s’efface, power3.inOut sur 0,375 écran.',
+      'Sans mouvement si l’appareil désactive les animations, seuls les fondus restent.',
+    ],
+  },
 ]

@@ -271,6 +271,24 @@
           "target": "@lib/bloom-timeline.ts"
         }
       ]
+    },
+    {
+      "name": "stat-swap",
+      "type": "registry:component",
+      "title": "Chiffres qui se relaient",
+      "description": "Une scène collée au défilement : le titre monte ligne à ligne, puis des groupes de chiffres se dessinent et se relaient en fondu.",
+      "files": [
+        {
+          "path": "registry/components/stat-swap.tsx",
+          "type": "registry:component",
+          "target": "@components/stat-swap.tsx"
+        },
+        {
+          "path": "registry/lib/stat-swap.ts",
+          "type": "registry:lib",
+          "target": "@lib/stat-swap.ts"
+        }
+      ]
     }
   ]
 }

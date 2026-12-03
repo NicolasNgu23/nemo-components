@@ -14,6 +14,9 @@ import { ScrollAccordion } from '@/components/scroll-accordion'
 import { ServiceList } from '@/components/service-list'
 import { SlimScrollbar } from '@/components/slim-scrollbar'
 import { StackedCards } from '@/components/stacked-cards'
+import { StatSwap } from '@/components/stat-swap'
+import { statSwapContent } from '@site/data/stat-swap'
+import { GlassBadge } from '@site/demos/glass-badge'
 import { TestimonialPile } from '@/components/testimonial-pile'
 
 function StackedCardsDemo() {
@@ -379,6 +382,16 @@ function BloomingLogoDemo() {
   )
 }
 
+function StatSwapDemo() {
+  return (
+    <div className="-mx-5 py-0 md:-mx-12">
+      <StatSwap {...statSwapContent} className="bg-[linear-gradient(180deg,#0b2230_0%,#14485a_100%)] text-white">
+        <GlassBadge />
+      </StatSwap>
+    </div>
+  )
+}
+
 export const demos: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsDemo,
   'reveal-words': RevealWordsDemo,
@@ -393,4 +406,5 @@ export const demos: Record<string, ComponentType> = {
   'orbit-testimonials': OrbitTestimonialsDemo,
   'slim-scrollbar': SlimScrollbarDemo,
   'blooming-logo': BloomingLogoDemo,
+  'stat-swap': StatSwapDemo,
 }

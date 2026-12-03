@@ -1,9 +1,14 @@
+import { useEffect, useState } from 'react'
 import type { ComponentType } from 'react'
 
 import { BloomingLogo } from '@/components/blooming-logo'
 import { RevealWords } from '@/components/reveal-words'
 import { RisingWordmark } from '@/components/rising-wordmark'
 import { ScrollAccordion } from '@/components/scroll-accordion'
+import { StatSwap } from '@/components/stat-swap'
+import { statSwapLength } from '@/lib/stat-swap'
+import { statSwapContent } from '@site/data/stat-swap'
+import { GlassBadge } from '@site/demos/glass-badge'
 import { CurvedCarousel } from '@/components/curved-carousel'
 import { LogoGrid } from '@/components/logo-grid'
 import { OdometerCounter } from '@/components/odometer-counter'
@@ -235,6 +240,35 @@ function BloomingLogoPreview() {
   )
 }
 
+// La scène pilotée par une horloge au lieu du défilement : elle rejoue son aller en boucle depuis le premier groupe affiché, à 1,2 écran par seconde.
+function StatSwapPreview() {
+  const [progress, setProgress] = useState(1.5)
+  useEffect(() => {
+    const length = statSwapLength(statSwapContent.sets.length)
+    let frame = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      setProgress((1.5 + ((now - start) / 1000) * 1.2) % length)
+      frame = requestAnimationFrame(tick)
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+  return (
+    <div className="h-full overflow-hidden">
+      <div className="h-[333%] w-[333%] origin-top-left [zoom:0.3]">
+        <StatSwap
+          {...statSwapContent}
+          progress={progress}
+          className="bg-[linear-gradient(180deg,#0b2230_0%,#14485a_100%)] text-white"
+        >
+          <GlassBadge />
+        </StatSwap>
+      </div>
+    </div>
+  )
+}
+
 export const previews: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsPreview,
   'reveal-words': RevealWordsPreview,
@@ -249,4 +283,5 @@ export const previews: Record<string, ComponentType> = {
   'orbit-testimonials': OrbitTestimonialsPreview,
   'slim-scrollbar': SlimScrollbarPreview,
   'blooming-logo': BloomingLogoPreview,
+  'stat-swap': StatSwapPreview,
 }
