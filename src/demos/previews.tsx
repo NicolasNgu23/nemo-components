@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { ComponentType } from 'react'
 
+import { PreviewCard } from '@/components/preview-card'
+import { StackLoop } from '@/components/stack-loop'
 import { BloomingLogo } from '@/components/blooming-logo'
 import { CelebrationScene } from '@site/demos/celebration-scene'
 import { RevealWords } from '@/components/reveal-words'
@@ -21,32 +23,26 @@ import { SlimScrollbar } from '@/components/slim-scrollbar'
 import { TestimonialPile } from '@/components/testimonial-pile'
 import { ValidationRingLoop } from '@site/demos/validation-ring-loop'
 
-const miniCards = ['01', '02', '03']
-
-// Le vrai composant a besoin d'une page entière à faire défiler : l'aperçu rejoue l'empilement en boucle.
 function StackedCardsPreview() {
+  return <StackLoop items={['01', '02', '03']} />
+}
+
+function StackLoopPreview() {
+  return <StackLoop items={['A', 'B', 'C', 'D']} offset={8} />
+}
+
+// La carte elle-même, réduite, avec sa propre pile en aperçu.
+function PreviewCardPreview() {
   return (
-    <div className="relative h-full w-full">
-      {miniCards.map((number, index) => (
-        <div
-          key={number}
-          className="absolute inset-x-[12%] top-[16%] flex h-[56%] origin-top items-start justify-between rounded-xl border border-black/10 bg-white p-3 motion-reduce:[animation:none!important]"
-          style={{
-            animation: `stack-${index} 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite`,
-            zIndex: index,
-          }}
-        >
-          <span className="text-2xl leading-none font-light tracking-[-0.04em]">{number}</span>
-          <span className="flex gap-1 pt-1">
-            {miniCards.map((other, otherIndex) => (
-              <span
-                key={other}
-                className={`h-px w-3 bg-current ${otherIndex <= index ? '' : 'opacity-15'}`}
-              />
-            ))}
-          </span>
-        </div>
-      ))}
+    <div className="grid h-full place-items-center overflow-hidden pt-6">
+      <div className="w-[300px] [zoom:0.55]">
+        <PreviewCard
+          title="Votre composant"
+          description="Un aperçu animé, un titre et quelques étiquettes."
+          tags={['Carte', 'Lien']}
+          preview={<StackLoop items={['01', '02', '03']} />}
+        />
+      </div>
     </div>
   )
 }
@@ -307,4 +303,6 @@ export const previews: Record<string, ComponentType> = {
   'stat-swap': StatSwapPreview,
   'celebration-loader': CelebrationLoaderPreview,
   'validation-ring': ValidationRingPreview,
+  'preview-card': PreviewCardPreview,
+  'stack-loop': StackLoopPreview,
 }

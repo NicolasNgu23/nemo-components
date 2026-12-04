@@ -1,6 +1,8 @@
 import { RotateCcwIcon } from 'lucide-react'
 import { useState, type ComponentType } from 'react'
 
+import { PreviewCard } from '@/components/preview-card'
+import { StackLoop } from '@/components/stack-loop'
 import { BloomingLogo } from '@/components/blooming-logo'
 import { CelebrationScene } from '@site/demos/celebration-scene'
 import { CurvedCarousel } from '@/components/curved-carousel'
@@ -420,6 +422,48 @@ function ValidationRingDemo() {
   )
 }
 
+function PreviewCardDemo() {
+  return (
+    <ul className="grid gap-4 py-10 md:grid-cols-2">
+      <li>
+        <PreviewCard
+          href="#"
+          title="Accompagnement"
+          description="Quatre étapes, du premier échange à la mise en ligne. Survolez puis appuyez sur la carte."
+          tags={['Méthode', 'Étapes']}
+          preview={<StackLoop items={['01', '02', '03', '04']} />}
+        />
+      </li>
+      <li>
+        <PreviewCard
+          href="#"
+          title="Sans aperçu"
+          description="Le cadre du haut disparaît quand rien ne lui est donné, la carte garde ses effets."
+          tags={['Texte seul']}
+        />
+      </li>
+    </ul>
+  )
+}
+
+function StackLoopDemo() {
+  return (
+    <div className="grid gap-4 py-10 sm:grid-cols-2">
+      <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#f1f2f4]">
+        <StackLoop items={['01', '02', '03']} />
+      </div>
+      <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#0b0b0d]">
+        <StackLoop
+          items={['Brief', 'Maquette', 'Code', 'En ligne']}
+          offset={8}
+          scaleStep={0.05}
+          cardClassName="!border-white/10 !bg-[#1a1a1f] text-white [&>span:first-child]:text-lg"
+        />
+      </div>
+    </div>
+  )
+}
+
 export const demos: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsDemo,
   'reveal-words': RevealWordsDemo,
@@ -437,4 +481,6 @@ export const demos: Record<string, ComponentType> = {
   'stat-swap': StatSwapDemo,
   'celebration-loader': CelebrationLoaderDemo,
   'validation-ring': ValidationRingDemo,
+  'preview-card': PreviewCardDemo,
+  'stack-loop': StackLoopDemo,
 }

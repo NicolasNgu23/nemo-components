@@ -347,6 +347,40 @@
           "target": "@lib/validation-ring.ts"
         }
       ]
+    },
+    {
+      "name": "stack-loop",
+      "type": "registry:component",
+      "title": "Pile en boucle",
+      "description": "Des cartes qui montent l'une après l'autre et se posent en pile, puis s'effacent et recommencent.",
+      "files": [
+        {
+          "path": "registry/components/stack-loop.tsx",
+          "type": "registry:component",
+          "target": "@components/stack-loop.tsx"
+        },
+        {
+          "path": "registry/lib/stack-loop.ts",
+          "type": "registry:lib",
+          "target": "@lib/stack-loop.ts"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:component",
+      "title": "Carte d'aperçu",
+      "description": "Une carte de catalogue cliquable avec un aperçu animé, un titre et des étiquettes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/components/preview-card.tsx",
+          "type": "registry:component",
+          "target": "@components/preview-card.tsx"
+        }
+      ]
     }
   ]
 }

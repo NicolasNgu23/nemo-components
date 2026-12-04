@@ -283,4 +283,32 @@ export const items: CatalogueItem[] = [
       'Sans animation si l’appareil les désactive, l’état final s’affiche directement.',
     ],
   },
+  {
+    name: 'preview-card',
+    title: 'Carte d’aperçu',
+    description:
+      'Une carte de catalogue cliquable avec un aperçu animé, un titre, une description et des étiquettes. Le fond fonce au survol, la flèche file vers le haut et la carte s’enfonce à l’appui.',
+    tags: ['Carte', 'Lien', 'Survol'],
+    values: [
+      'Fond #f1f2f4 qui passe à #e8e9ec au survol, 200 ms, courbe cubic-bezier(0.4, 0, 0.2, 1).',
+      'Appui à scale 0,99, 200 ms.',
+      'Flèche décalée de 2 px vers la droite et vers le haut au survol de la carte, 200 ms.',
+      'Cadre d’aperçu en 16/10, rayon 16 px dans une carte de 24 px et 28 px de marge.',
+      'Effets de survol seulement sur les appareils qui survolent vraiment, sans enfoncement si les animations sont désactivées.',
+    ],
+  },
+  {
+    name: 'stack-loop',
+    title: 'Pile en boucle',
+    description:
+      'Des cartes qui montent l’une après l’autre et se posent en pile. Celle du dessous rétrécit d’un cran, une barre de tirets suit l’étape, puis tout s’efface et recommence.',
+    tags: ['Boucle', 'Cartes', 'Aperçu'],
+    values: [
+      'Boucle de 4,8 s pour trois cartes, 1,056 s de plus par carte.',
+      'Chaque carte monte de 140 % de sa hauteur en 576 ms, courbe cubic-bezier(0.22, 1, 0.36, 1), puis attend 480 ms.',
+      'Chaque carte se pose 10 px sous la précédente et rétrécit de 4 % par carte posée dessus, origine en haut.',
+      'Pile complète tenue 1,39 s, puis fondu de 480 ms.',
+      'Sans animation si l’appareil les désactive, la pile s’affiche posée.',
+    ],
+  },
 ]
