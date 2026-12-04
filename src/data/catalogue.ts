@@ -8,6 +8,7 @@ export const catalogue = {
   copyLabel: 'Copier la commande',
   copiedLabel: 'Copié',
   inspiredBy: 'Inspiré de',
+  ownWork: 'Création Nemo Studio, sans site d’origine.',
   measuredValues: 'Valeurs mesurées',
   backLabel: 'Tous les composants',
   notFound: 'Ce composant n’existe pas (encore).',
@@ -20,7 +21,8 @@ export type CatalogueItem = {
   title: string
   description: string
   tags: string[]
-  origin: { label: string; url: string }
+  /** Absent pour une création maison. */
+  origin?: { label: string; url: string }
   values: string[]
 }
 
@@ -265,6 +267,20 @@ export const items: CatalogueItem[] = [
       'Points qui s’éteignent puis se rallument de gauche à droite toutes les 1,67 s.',
       'Sortie : la barre se vide par la gauche en 450 ms linéaires, les lettres partent de droite à gauche avec 60 ms d’écart, l’illustration rétrécit en 350 ms.',
       'Sans mouvement si l’appareil désactive les animations, seuls les fondus restent.',
+    ],
+  },
+  {
+    name: 'validation-ring',
+    title: 'Anneau de validation',
+    description:
+      'Un anneau qui tourne pendant l’attente, un paiement par exemple. Au résultat, il s’arrête, se referme lentement sans changer de couleur, puis la coche se trace. En cas de refus, il passe au rouge avec une croix et un petit tremblement.',
+    tags: ['Chargement', 'Validation', 'SVG'],
+    values: [
+      'Pendant l’attente, un quart de l’anneau tourne en 720 ms, linéaire.',
+      'Fermeture en 880 ms, courbe cubic-bezier(0.65, 0, 0.35, 1). La couleur ne change qu’en cas de refus.',
+      'Coche tracée en 400 ms, cubic-bezier(0.23, 1, 0.32, 1), partie 100 ms avant la fin de la fermeture.',
+      'Refus avec tremblement de 360 ms (0, −10, 10, −6, 6, −3, 0 px).',
+      'Sans animation si l’appareil les désactive, l’état final s’affiche directement.',
     ],
   },
 ]

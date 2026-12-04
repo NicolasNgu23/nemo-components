@@ -19,6 +19,7 @@ import { StatSwap } from '@/components/stat-swap'
 import { statSwapContent } from '@site/data/stat-swap'
 import { GlassBadge } from '@site/demos/glass-badge'
 import { TestimonialPile } from '@/components/testimonial-pile'
+import { ValidationRingLoop } from '@site/demos/validation-ring-loop'
 
 function StackedCardsDemo() {
   return (
@@ -404,6 +405,21 @@ function CelebrationLoaderDemo() {
   )
 }
 
+function ValidationRingDemo() {
+  return (
+    <div className="grid gap-10 py-16 sm:grid-cols-2">
+      {(['success', 'error'] as const).map((result) => (
+        <div key={result} className="flex flex-col items-center gap-4">
+          <ValidationRingLoop result={result} size={96} />
+          <p className="text-sm text-black/60">
+            {result === 'success' ? 'Paiement accepté' : 'Paiement refusé'}
+          </p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export const demos: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsDemo,
   'reveal-words': RevealWordsDemo,
@@ -420,4 +436,5 @@ export const demos: Record<string, ComponentType> = {
   'blooming-logo': BloomingLogoDemo,
   'stat-swap': StatSwapDemo,
   'celebration-loader': CelebrationLoaderDemo,
+  'validation-ring': ValidationRingDemo,
 }

@@ -19,6 +19,7 @@ import { ProjectList } from '@/components/project-list'
 import { ServiceList } from '@/components/service-list'
 import { SlimScrollbar } from '@/components/slim-scrollbar'
 import { TestimonialPile } from '@/components/testimonial-pile'
+import { ValidationRingLoop } from '@site/demos/validation-ring-loop'
 
 const miniCards = ['01', '02', '03']
 
@@ -281,6 +282,14 @@ function CelebrationLoaderPreview() {
   )
 }
 
+function ValidationRingPreview() {
+  return (
+    <div className="grid h-full place-items-center">
+      <ValidationRingLoop size={88} />
+    </div>
+  )
+}
+
 export const previews: Record<string, ComponentType> = {
   'stacked-cards': StackedCardsPreview,
   'reveal-words': RevealWordsPreview,
@@ -297,4 +306,5 @@ export const previews: Record<string, ComponentType> = {
   'blooming-logo': BloomingLogoPreview,
   'stat-swap': StatSwapPreview,
   'celebration-loader': CelebrationLoaderPreview,
+  'validation-ring': ValidationRingPreview,
 }

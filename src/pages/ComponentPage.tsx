@@ -29,11 +29,17 @@ export default function ComponentPage() {
             </h1>
             <p className="mt-5 max-w-[560px] text-lg text-black/60">{item.description}</p>
             <p className="mt-6 text-sm">
-              {catalogue.inspiredBy}{' '}
-              <a href={item.origin.url} className="inline-flex items-center gap-1 underline underline-offset-4">
-                {item.origin.label}
-                <ArrowUpRightIcon className="size-3.5" />
-              </a>
+              {item.origin ? (
+                <>
+                  {catalogue.inspiredBy}{' '}
+                  <a href={item.origin.url} className="inline-flex items-center gap-1 underline underline-offset-4">
+                    {item.origin.label}
+                    <ArrowUpRightIcon className="size-3.5" />
+                  </a>
+                </>
+              ) : (
+                catalogue.ownWork
+              )}
             </p>
           </div>
           <div className="flex min-w-0 flex-col gap-6">

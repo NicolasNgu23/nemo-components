@@ -39,7 +39,9 @@
       "type": "registry:component",
       "title": "Mots qui montent",
       "description": "Un titre dont chaque mot monte de sous sa ligne, l'un après l'autre.",
-      "registryDependencies": ["https://nemo-components.vercel.app/r/use-in-view.json"],
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
       "files": [
         {
           "path": "registry/components/reveal-words.tsx",
@@ -58,7 +60,9 @@
       "type": "registry:component",
       "title": "Nom qui se lève",
       "description": "Un mot sur toute la largeur, lettres qui montent au hasard et rebondissent au survol.",
-      "registryDependencies": ["https://nemo-components.vercel.app/r/use-in-view.json"],
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
       "files": [
         {
           "path": "registry/components/rising-wordmark.tsx",
@@ -82,7 +86,9 @@
       "type": "registry:component",
       "title": "Liste de services",
       "description": "Une liste de services qui apparaît au défilement, avec un disque de couleur qui suit le pointeur au survol.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/components/service-list.tsx",
@@ -106,7 +112,9 @@
       "type": "registry:component",
       "title": "Accordéon au défilement",
       "description": "Des cartes de services qui s'ouvrent une à une au défilement, du clair au foncé.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/components/scroll-accordion.tsx",
@@ -125,7 +133,9 @@
       "type": "registry:component",
       "title": "Grille de logos",
       "description": "Un titre qui monte mot à mot puis une grille de logos qui apparaît ligne par ligne, de gauche à droite.",
-      "registryDependencies": ["https://nemo-components.vercel.app/r/use-in-view.json"],
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
       "files": [
         {
           "path": "registry/components/logo-grid.tsx",
@@ -144,8 +154,12 @@
       "type": "registry:component",
       "title": "Tas de témoignages",
       "description": "Des cartes de témoignages posées en tas penché, qui se rangent en grille au survol.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["https://nemo-components.vercel.app/r/use-in-view.json"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
       "files": [
         {
           "path": "registry/components/testimonial-pile.tsx",
@@ -164,7 +178,9 @@
       "type": "registry:component",
       "title": "Liste de projets",
       "description": "Une liste de projets dont les traits s'ouvrent depuis le centre ; au survol, les autres lignes s'effacent et le visuel du projet apparaît derrière.",
-      "registryDependencies": ["https://nemo-components.vercel.app/r/use-in-view.json"],
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
       "files": [
         {
           "path": "registry/components/project-list.tsx",
@@ -183,7 +199,9 @@
       "type": "registry:component",
       "title": "Carrousel courbé",
       "description": "Un carrousel plein écran dont les visuels tournent sur un cylindre en perspective, avec titre, vignettes, flèches et glisser à la souris.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/components/curved-carousel.tsx",
@@ -202,7 +220,9 @@
       "type": "registry:component",
       "title": "Compteur à rouleaux",
       "description": "Un chiffre clé qui monte jusqu'à sa valeur sur des rouleaux, chaque colonne floutée selon sa vitesse.",
-      "registryDependencies": ["https://nemo-components.vercel.app/r/use-in-view.json"],
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
       "files": [
         {
           "path": "registry/components/odometer-counter.tsx",
@@ -239,7 +259,9 @@
       "type": "registry:component",
       "title": "Avis en orbite",
       "description": "Des avis clients posés sur un grand arc qui tourne d'un cran à chaque changement, avec une couleur par avis et la citation qui apparaît mot à mot.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "registry/components/orbit-testimonials.tsx",
@@ -305,6 +327,24 @@
           "path": "registry/lib/celebration-loader.ts",
           "type": "registry:lib",
           "target": "@lib/celebration-loader.ts"
+        }
+      ]
+    },
+    {
+      "name": "validation-ring",
+      "type": "registry:component",
+      "title": "Anneau de validation",
+      "description": "Un anneau d'attente qui se referme lentement et trace sa coche, ou une croix rouge en cas de refus.",
+      "files": [
+        {
+          "path": "registry/components/validation-ring.tsx",
+          "type": "registry:component",
+          "target": "@components/validation-ring.tsx"
+        },
+        {
+          "path": "registry/lib/validation-ring.ts",
+          "type": "registry:lib",
+          "target": "@lib/validation-ring.ts"
         }
       ]
     }
