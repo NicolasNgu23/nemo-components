@@ -96,6 +96,8 @@ export function PosterMorph({ images, layout, aspect = 0.7, className }: PosterM
       renderer.setSize(width, height, false)
       camera.aspect = width / Math.max(1, height)
       camera.updateProjectionMatrix()
+      // Redimensionner vide le canevas : on redessine tout de suite pour éviter un éclair noir.
+      renderer.render(scene, camera)
     }
     const observer = new ResizeObserver(resize)
     observer.observe(element)

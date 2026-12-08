@@ -7,6 +7,7 @@ import { CategoryPicker } from '@/components/category-picker'
 import { ChatPlayback } from '@/components/chat-playback'
 import { DistortImage } from '@/components/distort-image'
 import { FormatFrame } from '@/components/format-frame'
+import { FormatScroll } from '@/components/format-scroll'
 import { HandoffZoom } from '@/components/handoff-zoom'
 import { LoaderCounter } from '@/components/loader-counter'
 import { MarqueeWord } from '@/components/marquee-word'
@@ -361,6 +362,39 @@ function ScrollStoryDemo() {
   )
 }
 
+const exportFormats = [
+  { label: '3:4', ratio: 3 / 4 },
+  { label: '4:5', ratio: 4 / 5 },
+  { label: '9:16', ratio: 9 / 16 },
+  { label: '1:1', ratio: 1 },
+  { label: '4:3', ratio: 4 / 3 },
+  { label: '16:9', ratio: 16 / 9 },
+]
+
+function FormatScrollDemo() {
+  const images = useMemo(() => demoPosters(14), [])
+  return (
+    <div className="-mx-5 md:-mx-12">
+      <div className="h-[30vh]" />
+      <FormatScroll
+        title={'Un seul visuel.\nTous les formats.'}
+        formats={exportFormats}
+        sequence={[2, 3, 5]}
+        extras={[
+          { label: 'Qualité', options: ['720p', '1080p', '2K', '4K'], value: 3 },
+          { label: 'Images par seconde', options: ['24', '25', '30', '60'], value: 3 },
+        ]}
+        note="MP4 ou WebM"
+        texts={['Pensé pour là où on vous regarde, réseaux, vitrines, lancements.', 'Exporté prêt à publier, jusqu’en 4K à 60 images par seconde.']}
+      >
+        <div className="h-full w-full bg-ink">
+          <PosterMorph images={images} layout="carousel" className="h-full w-full" />
+        </div>
+      </FormatScroll>
+    </div>
+  )
+}
+
 export const premotioDemos: Record<string, ComponentType> = {
   'marquee-word': MarqueeWordDemo,
   'ride-heading': RideHeadingDemo,
@@ -381,6 +415,7 @@ export const premotioDemos: Record<string, ComponentType> = {
   'poster-vortex': PosterVortexDemo,
   'distort-image': DistortImageDemo,
   'scroll-story': ScrollStoryDemo,
+  'format-scroll': FormatScrollDemo,
 }
 
 function Small({ children }: { children: ReactNode }) {
@@ -488,6 +523,11 @@ export const premotioPreviews: Record<string, ComponentType> = {
   'poster-vortex': () => <VortexPreview />,
   'distort-image': () => <DistortPreview />,
   'scroll-story': () => <MorphPreview layout="trail" />,
+  'format-scroll': () => (
+    <div className="h-full p-4">
+      <CyclingFormat />
+    </div>
+  ),
 }
 
 function StepScrollerPreview() {

@@ -5,7 +5,7 @@ import { prefersReducedMotion } from '@/lib/animate-to'
 import { springStep } from '@/lib/letter-reveal'
 import { blendPose, posterLayout, type PosterLayoutName } from '@/lib/poster-layouts'
 import { onAnyScroll, scrollParent, scrollViewport } from '@/lib/scroll-container'
-import { posterAmount, sceneAt, sceneFade, storyLength } from '@/lib/scroll-story'
+import { posterAmount, sceneAt, sceneFade, storyDrift, storyLength } from '@/lib/scroll-story'
 
 export type StoryScene = {
   /** La forme que prennent les affiches pendant cette scène. */
@@ -122,7 +122,8 @@ export function ScrollStory({ images, scenes, aspect = 0.7, className }: ScrollS
       const current = layouts[index]!
       const previous = layouts[Math.max(0, index - 1)]!
       const isFirst = index === 0
-      const group = isFirst ? 1 : smooth(Math.min(1, local / 0.5))
+      const group = isFirst ? 1 : smooth(Math.min(1, local / 0.82))
+      const drift = reduced ? 0 : storyDrift(progress * total)
 
       meshes.forEach((mesh, at) => {
         const amount = isFirst ? 1 : posterAmount(local, at, meshes.length)
@@ -138,8 +139,8 @@ export function ScrollStory({ images, scenes, aspect = 0.7, className }: ScrollS
 
       const lean = reduced ? 0 : 0.1
       tilt.rotation.set(
-        mix(previous.tilt.x, current.tilt.x, group) + pointer.sy * lean,
-        mix(previous.tilt.y, current.tilt.y, group) + pointer.sx * lean,
+        mix(previous.tilt.x, current.tilt.x, group) + pointer.sy * lean + drift * 0.06,
+        mix(previous.tilt.y, current.tilt.y, group) + pointer.sx * lean + drift * 0.18,
         mix(previous.tilt.z, current.tilt.z, group),
       )
       // Le tour d'une scène se défait pendant que la suivante prend la main, pour ne jamais sauter.
@@ -163,7 +164,7 @@ export function ScrollStory({ images, scenes, aspect = 0.7, className }: ScrollS
       const seconds = Math.min(0.1, (now - last) / 1000)
       last = now
       const goal = target()
-      state = reduced ? { x: goal, v: 0 } : springStep(state, goal, seconds, 6)
+      state = reduced ? { x: goal, v: 0 } : springStep(state, goal, seconds, 4.5)
       pointer.sx += (pointer.x - pointer.sx) * Math.min(1, seconds * 3)
       pointer.sy += (pointer.y - pointer.sy) * Math.min(1, seconds * 3)
       paint(state.x)

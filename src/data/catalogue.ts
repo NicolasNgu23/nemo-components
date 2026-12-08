@@ -487,8 +487,9 @@ export const items: CatalogueItem[] = [
     tags: ['Média', 'Format', 'Transition'],
     origin: { label: 'premotio.com, export', url: 'https://premotio.com/' },
     values: [
-      'Repères en pointillés à 35 % d’opacité, carré à 80,84 % et paysage à 55,36 % de la hauteur.',
-      'Changement de format en 600 ms, power3.inOut.',
+      'Cadre de 535 sur 544. Le vertical prend toute la hauteur, le carré se cale sur le repère carré (80,84 %), le paysage sur le repère paysage (55,36 %).',
+      'Repères en pointillés à 35 % d’opacité, découpés exactement au bord de l’écran, rayon de 20 px.',
+      'Au clic, changement en 600 ms, power3.inOut. Sur le site, le changement se fait au défilement, voir Formats au défilement.',
     ],
   },
   {
@@ -569,9 +570,27 @@ export const items: CatalogueItem[] = [
     origin: { label: 'premotio.com, la page d’accueil entière', url: 'https://premotio.com/' },
     values: [
       'Une seule scène collée sur toute la page, rien n’est minuté, tout est piloté par le défilement.',
-      'Changement de forme sur la première moitié de chaque scène, les affiches partent sur un quart de scène les unes après les autres.',
+      'Changement de forme sur 82 % de chaque scène, les départs des affiches étalés sur 40 % de la scène. Pause courte entre deux formes, comme sur le site.',
+      'Léger balancement calé sur toute l’histoire, pour que rien ne se fige pendant les pauses.',
       'Texte qui entre sur les 18 premiers pour cent de la scène et sort sur les 18 derniers, 60 px de course.',
-      'Défilement adouci par un ressort de raideur 6, comme le lissage de la molette du site.',
+      'Défilement adouci par un ressort de raideur 4,5, proche du lissage de la molette du site.',
+    ],
+  },
+  {
+    name: 'format-scroll',
+    scrollDemo: true,
+    title: 'Formats au défilement',
+    description:
+      'Une section collée à l’écran. Le titre monte lettre par lettre, les réglages arrivent rangée par rangée, puis l’écran passe du vertical au carré puis au paysage au rythme du défilement, avec la pastille du sélecteur qui glisse en même temps. À la fin, tout repart dans l’autre sens.',
+    tags: ['Défilement', 'Format', 'Sélecteur'],
+    origin: { label: 'premotio.com, « Make it once »', url: 'https://premotio.com/' },
+    values: [
+      'Mesuré pour un écran de 900 px. Entrée sur 0,55 écran, pause de 0,2 écran sur le premier format.',
+      'Chaque changement de format dure 0,55 écran, suivi d’une pause de 0,45 écran, et 0,9 écran sur le dernier.',
+      'Largeur et hauteur mélangées au même rythme, la pastille suit la même progression, entre ses deux options.',
+      'Lettres du titre de 50 % et scaleY 1,4 vers leur place avec un dépassement de 7,6 %. Rangées de 60 % vers 0, la seconde 0,2 plus tard.',
+      'Sortie sur 0,55 écran, écran et repères réduits à 80 % en s’effaçant, rangées qui repartent de 40 % vers le haut.',
+      'Seul le défilement pilote l’effet. Sur le site, ni le clic ni le survol ne changent le format.',
     ],
   },
 ]

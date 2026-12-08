@@ -9,12 +9,14 @@ type PillSwitchProps = {
   value: number
   onChange: (index: number) => void
   label: string
+  /** Place de la pastille entre deux options (1,5 = à mi-chemin entre la 2e et la 3e), pour la piloter au défilement. */
+  position?: number
   className?: string
 }
 
 // Un sélecteur dont la pastille sombre glisse sous l'option choisie en s'étirant. Le texte passe en blanc
 // pile sous la pastille, parce qu'une copie claire des options est découpée à sa forme.
-export function PillSwitch({ options, value, onChange, label, className }: PillSwitchProps) {
+export function PillSwitch({ options, value, onChange, label, position, className }: PillSwitchProps) {
   const root = useRef<HTMLDivElement>(null)
   const pill = useRef<HTMLSpanElement>(null)
   const light = useRef<HTMLDivElement>(null)
@@ -43,7 +45,15 @@ export function PillSwitch({ options, value, onChange, label, className }: PillS
     return () => observer.disconnect()
   }, [paint])
 
+  useLayoutEffect(() => {
+    if (position === undefined) return
+    frames.current.forEach(cancelAnimationFrame)
+    edges.current = { left: position, right: position }
+    paint()
+  }, [position, paint])
+
   useEffect(() => {
+    if (position !== undefined) return
     frames.current.forEach(cancelAnimationFrame)
     const from = { ...edges.current }
     if (prefersReducedMotion()) {
@@ -66,7 +76,7 @@ export function PillSwitch({ options, value, onChange, label, className }: PillS
     }
     frames.current = [requestAnimationFrame(step)]
     return () => frames.current.forEach(cancelAnimationFrame)
-  }, [value, paint])
+  }, [value, position, paint])
 
   const onKeyDown = (event: KeyboardEvent) => {
     const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }

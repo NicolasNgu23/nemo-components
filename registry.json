@@ -742,6 +742,11 @@
           "path": "registry/components/format-frame.tsx",
           "type": "registry:component",
           "target": "@components/format-frame.tsx"
+        },
+        {
+          "path": "registry/lib/format-scroll.ts",
+          "type": "registry:lib",
+          "target": "@lib/format-scroll.ts"
         }
       ]
     },
@@ -942,6 +947,59 @@
           "path": "registry/lib/scroll-story.ts",
           "type": "registry:lib",
           "target": "@lib/scroll-story.ts"
+        }
+      ]
+    },
+    {
+      "name": "format-scroll",
+      "type": "registry:component",
+      "title": "Formats au défilement",
+      "description": "Une section collée où l’écran passe du vertical au carré puis au paysage au défilement, avec son sélecteur, son titre et ses réglages qui entrent et sortent.",
+      "files": [
+        {
+          "path": "registry/components/format-scroll.tsx",
+          "type": "registry:component",
+          "target": "@components/format-scroll.tsx"
+        },
+        {
+          "path": "registry/components/format-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/format-frame.tsx"
+        },
+        {
+          "path": "registry/components/pill-switch.tsx",
+          "type": "registry:component",
+          "target": "@components/pill-switch.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/format-scroll.ts",
+          "type": "registry:lib",
+          "target": "@lib/format-scroll.ts"
+        },
+        {
+          "path": "registry/lib/letter-reveal.ts",
+          "type": "registry:lib",
+          "target": "@lib/letter-reveal.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/pill-switch.ts",
+          "type": "registry:lib",
+          "target": "@lib/pill-switch.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     }
