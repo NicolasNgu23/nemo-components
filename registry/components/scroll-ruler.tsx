@@ -10,10 +10,13 @@ import {
   thumbLength,
   thumbMiddle,
 } from '@/lib/scroll-ruler'
+import { onAnyScroll, scrollParent, scrollState, scrollToPosition } from '@/lib/scroll-container'
 
 type ScrollRulerProps = {
   /** Couleur des traits au repos et de ceux sous le repère. */
   colors?: [string, string]
+  /** page : collée au bord de l'écran. box : collée au bord droit de la boîte qui défile autour d'elle. */
+  position?: 'page' | 'box'
   className?: string
 }
 
@@ -31,7 +34,7 @@ const defaultColors: [string, string] = ['#d4d4d8', '#71717a']
 // Une règle graduée collée au bord droit de l'écran qui sert de barre de défilement. Quand on scrolle, les
 // traits sous la position courante s'allongent et foncent, puis tout se range une seconde après. On peut
 // la saisir pour se déplacer dans la page.
-export function ScrollRuler({ colors = defaultColors, className }: ScrollRulerProps) {
+export function ScrollRuler({ colors = defaultColors, position = 'page', className }: ScrollRulerProps) {
   const [restColor, activeColor] = colors
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -51,12 +54,12 @@ export function ScrollRuler({ colors = defaultColors, className }: ScrollRulerPr
     let grab: number | null = null
     let frame = 0
 
+    const parent = scrollParent(element)
     const read = () => {
-      const view = window.innerHeight
-      const limit = document.documentElement.scrollHeight - view
+      const { at, view, limit } = scrollState(parent)
       const height = element.clientHeight
       const length = thumbLength(height, view, limit, rulerDefaults.least)
-      return { height, length, limit, middle: thumbMiddle(limit > 0 ? window.scrollY / limit : 0, height, length) }
+      return { height, length, limit, middle: thumbMiddle(limit > 0 ? at / limit : 0, height, length) }
     }
 
     const setTarget = (value: number) => {
@@ -104,7 +107,7 @@ export function ScrollRuler({ colors = defaultColors, className }: ScrollRulerPr
     const moveTo = (clientY: number) => {
       const { height, length, limit } = read()
       const y = clientY - element.getBoundingClientRect().top
-      window.scrollTo({ top: scrollFromPointer(y, height, length, grab ?? 0) * limit })
+      scrollToPosition(parent, scrollFromPointer(y, height, length, grab ?? 0) * limit)
     }
     const onDown = (event: PointerEvent) => {
       if (event.button !== 0) return
@@ -130,7 +133,7 @@ export function ScrollRuler({ colors = defaultColors, className }: ScrollRulerPr
       show()
     }
 
-    window.addEventListener('scroll', show, { passive: true })
+    const stopScroll = onAnyScroll(show)
     element.addEventListener('pointerdown', onDown)
     element.addEventListener('pointermove', onMove)
     element.addEventListener('pointerup', onUp)
@@ -139,7 +142,7 @@ export function ScrollRuler({ colors = defaultColors, className }: ScrollRulerPr
     frame = requestAnimationFrame(draw)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', show)
+      stopScroll()
       element.removeEventListener('pointerdown', onDown)
       element.removeEventListener('pointermove', onMove)
       element.removeEventListener('pointerup', onUp)
@@ -148,12 +151,20 @@ export function ScrollRuler({ colors = defaultColors, className }: ScrollRulerPr
     }
   }, [restColor, activeColor])
 
+  const ruler = 'w-3.5 cursor-grab touch-none active:cursor-grabbing'
+  if (position === 'box') {
+    // Une boîte n'a pas de position fixed à elle : une couche sticky de hauteur nulle garde la règle en haut
+    // de la partie visible, sans pousser le contenu.
+    return (
+      <div className={`sticky top-0 z-50 h-0 ${className ?? ''}`}>
+        <div ref={root} aria-hidden="true" className={`absolute top-0 right-0 h-[var(--scroll-view,100dvh)] ${ruler}`}>
+          <canvas ref={canvas} className="block h-full w-full" />
+        </div>
+      </div>
+    )
+  }
   return (
-    <div
-      ref={root}
-      aria-hidden="true"
-      className={`fixed top-0 right-0 z-50 h-dvh w-3.5 cursor-grab touch-none active:cursor-grabbing ${className ?? ''}`}
-    >
+    <div ref={root} aria-hidden="true" className={`fixed top-0 right-0 z-50 h-dvh ${ruler} ${className ?? ''}`}>
       <canvas ref={canvas} className="block h-full w-full" />
     </div>
   )

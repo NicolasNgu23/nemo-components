@@ -10,6 +10,7 @@ export const catalogue = {
   inspiredBy: 'Inspiré de',
   ownWork: 'Création Nemo Studio, sans site d’origine.',
   measuredValues: 'Valeurs mesurées',
+  scrollHint: 'Scrollez dans l’encadré pour jouer la démo du début à la fin.',
   backLabel: 'Tous les composants',
   notFound: 'Ce composant n’existe pas (encore).',
   footer:
@@ -24,11 +25,14 @@ export type CatalogueItem = {
   /** Absent pour une création maison. */
   origin?: { label: string; url: string }
   values: string[]
+  /** La démo se joue au défilement : elle s'affiche dans un encadré qui scrolle tout seul. */
+  scrollDemo?: boolean
 }
 
 export const items: CatalogueItem[] = [
   {
     name: 'stacked-cards',
+    scrollDemo: true,
     title: 'Cartes empilées',
     description:
       'Des étapes en cartes qui se collent les unes sur les autres pendant le défilement. Celle du dessous rétrécit d’un cran, une barre de tirets montre l’étape.',
@@ -70,6 +74,7 @@ export const items: CatalogueItem[] = [
   },
   {
     name: 'service-list',
+    scrollDemo: true,
     title: 'Liste de services',
     description:
       'Une liste numérotée de services. Chaque ligne monte en apparaissant au défilement, et au survol un disque de couleur grandit depuis le point d’entrée du pointeur puis se rétracte vers son point de sortie.',
@@ -85,6 +90,7 @@ export const items: CatalogueItem[] = [
   },
   {
     name: 'scroll-accordion',
+    scrollDemo: true,
     title: 'Accordéon au défilement',
     description:
       'Des services en cartes qui s’ouvrent une à une au défilement. Chaque carte grandit, passe du clair au foncé et dévoile son texte au rythme de sa remontée dans l’écran.',
@@ -230,6 +236,7 @@ export const items: CatalogueItem[] = [
   },
   {
     name: 'stat-swap',
+    scrollDemo: true,
     title: 'Chiffres qui se relaient',
     description:
       'Une scène qui reste collée en haut de l’écran. Le titre monte ligne à ligne, puis des groupes de chiffres se relaient à droite : un trait se dessine, l’intitulé et la valeur sortent de sous leur ligne, puis un fondu passe au groupe suivant.',
@@ -326,6 +333,7 @@ export const items: CatalogueItem[] = [
   },
   {
     name: 'ride-heading',
+    scrollDemo: true,
     title: 'Titre qui traverse',
     description:
       'Un titre sur une seule ligne, plus large que l’écran, qui le traverse de droite à gauche pendant qu’on scrolle. Chaque lettre monte à sa place au moment où elle entre dans le champ.',
@@ -340,6 +348,7 @@ export const items: CatalogueItem[] = [
   },
   {
     name: 'scroll-letters',
+    scrollDemo: true,
     title: 'Lettres au défilement',
     description:
       'Un titre révélé lettre par lettre et accroché au défilement. En montée, chaque lettre sort de plus bas en s’écrasant puis rebondit à sa place. Dans le désordre, elles grandissent dans un ordre tiré au hasard.',
@@ -406,6 +415,7 @@ export const items: CatalogueItem[] = [
   },
   {
     name: 'scroll-ruler',
+    scrollDemo: true,
     title: 'Règle de défilement',
     description:
       'Une règle graduée collée au bord droit qui sert de barre de défilement. Quand on scrolle, les traits sous la position courante s’allongent et foncent, puis tout se range une seconde après. On peut la saisir.',
@@ -496,6 +506,7 @@ export const items: CatalogueItem[] = [
   },
   {
     name: 'handoff-zoom',
+    scrollDemo: true,
     title: 'Fin de page qui s’ouvre',
     description:
       'Un aperçu attend en fin de page aux deux tiers de sa taille. Si on continue à scroller, une capsule se remplit et l’aperçu grossit, puis il s’agrandit jusqu’à remplir l’écran et ouvre la suite.',

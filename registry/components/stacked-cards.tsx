@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 import { stackScale } from '@/lib/stack-scale'
+import { onAnyScroll, scrollParent, scrollViewport } from '@/lib/scroll-container'
 
 export type StackedCard = { title: string; text: string }
 
@@ -35,7 +36,8 @@ export function StackedCards({
       frame = 0
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
       const gaps = cards.map(
-        (card, index) => card.getBoundingClientRect().top - (stickyTopRem + index * stickyStepRem) * rem,
+        (card, index) =>
+          card.getBoundingClientRect().top - scrollViewport(scrollParent(list)).top - (stickyTopRem + index * stickyStepRem) * rem,
       )
       cards.forEach((card, index) => {
         card.style.scale = String(stackScale(gaps.slice(index + 1), card.offsetHeight))
@@ -45,11 +47,11 @@ export function StackedCards({
       frame ||= requestAnimationFrame(update)
     }
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const stopScroll = onAnyScroll(onScroll)
     window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
+      stopScroll()
       window.removeEventListener('resize', onScroll)
     }
   }, [stickyTopRem, stickyStepRem])

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 
 import { accordionProgress, accordionStyle } from '@/lib/accordion-progress'
+import { onAnyScroll, scrollParent, scrollViewport } from '@/lib/scroll-container'
 
 export type AccordionItem = {
   title: string
@@ -46,12 +47,13 @@ export function ScrollAccordion({
     let frame = 0
     const update = () => {
       frame = 0
-      const viewportHeight = window.innerHeight
+      const viewport = scrollViewport(scrollParent(list))
+      const viewportHeight = viewport.height
       cards.forEach((card, index) => {
         const progress =
           index === 0 || isReduced
             ? 1
-            : accordionProgress(card.getBoundingClientRect().top, viewportHeight)
+            : accordionProgress(card.getBoundingClientRect().top - viewport.top, viewportHeight)
         const style = accordionStyle(progress)
         const panel = card.querySelector<HTMLElement>('[data-panel]')
         const inner = card.querySelector<HTMLElement>('[data-panel-inner]')
@@ -73,11 +75,11 @@ export function ScrollAccordion({
       frame ||= requestAnimationFrame(update)
     }
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const stopScroll = onAnyScroll(onScroll)
     window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
+      stopScroll()
       window.removeEventListener('resize', onScroll)
     }
   }, [idleColor, activeColor, idleTextColor, activeTextColor])

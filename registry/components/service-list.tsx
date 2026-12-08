@@ -4,6 +4,7 @@ import type { PointerEvent } from 'react'
 
 import { accordionProgress, accordionStyle } from '@/lib/accordion-progress'
 import { fillOrigin } from '@/lib/fill-origin'
+import { onAnyScroll, scrollParent, scrollViewport } from '@/lib/scroll-container'
 
 export type ServiceItem = { title: string; text: string; tags?: readonly string[]; href?: string }
 
@@ -130,7 +131,7 @@ function ServiceRow({
       frame = 0
       const progress = isReduced
         ? 1
-        : accordionProgress(row.getBoundingClientRect().top, window.innerHeight)
+        : accordionProgress(row.getBoundingClientRect().top - scrollViewport(scrollParent(row)).top, scrollViewport(scrollParent(row)).height)
       const { open, contentOpacity } = accordionStyle(progress)
       panels.forEach((panel) => {
         const inner = panel.firstElementChild as HTMLElement | null
@@ -143,11 +144,11 @@ function ServiceRow({
       frame ||= requestAnimationFrame(update)
     }
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const stopScroll = onAnyScroll(onScroll)
     window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
+      stopScroll()
       window.removeEventListener('resize', onScroll)
     }
   }, [reveal])

@@ -31,6 +31,11 @@
           "path": "registry/lib/stack-scale.ts",
           "type": "registry:lib",
           "target": "@lib/stack-scale.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     },
@@ -104,6 +109,11 @@
           "path": "registry/lib/accordion-progress.ts",
           "type": "registry:lib",
           "target": "@lib/accordion-progress.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     },
@@ -125,6 +135,11 @@
           "path": "registry/lib/accordion-progress.ts",
           "type": "registry:lib",
           "target": "@lib/accordion-progress.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     },
@@ -311,6 +326,11 @@
           "path": "registry/lib/stat-swap.ts",
           "type": "registry:lib",
           "target": "@lib/stat-swap.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     },
@@ -427,6 +447,11 @@
           "path": "registry/lib/ride-heading.ts",
           "type": "registry:lib",
           "target": "@lib/ride-heading.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     },
@@ -455,6 +480,11 @@
           "path": "registry/lib/letter-reveal.ts",
           "type": "registry:lib",
           "target": "@lib/letter-reveal.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     },
@@ -583,6 +613,11 @@
           "path": "registry/lib/scroll-ruler.ts",
           "type": "registry:lib",
           "target": "@lib/scroll-ruler.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     },
@@ -758,6 +793,11 @@
           "path": "registry/lib/handoff-zoom.ts",
           "type": "registry:lib",
           "target": "@lib/handoff-zoom.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
         }
       ]
     },

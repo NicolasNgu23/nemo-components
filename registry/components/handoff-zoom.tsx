@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 
 import { prefersReducedMotion } from '@/lib/animate-to'
 import { barStep, handoffSettings, screenScale, type BarState } from '@/lib/handoff-zoom'
+import { scrollParent, scrollState } from '@/lib/scroll-container'
 
 type HandoffZoomProps = {
   /** L'aperçu de ce qui s'ouvre, une capture de l'application par exemple. */
@@ -17,6 +18,7 @@ const smooth = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
 // bas, une capsule se remplit pendant que l'aperçu grossit un peu. Si on lâche, elle se vide. Pleine,
 // l'aperçu s'agrandit jusqu'à remplir l'écran, puis onOpen est appelé.
 export function HandoffZoom({ children, label = 'Continuez à scroller pour ouvrir', onOpen, className }: HandoffZoomProps) {
+  const section = useRef<HTMLElement>(null)
   const screen = useRef<HTMLDivElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
   const capsule = useRef<HTMLDivElement>(null)
@@ -34,7 +36,11 @@ export function HandoffZoom({ children, label = 'Continuez à scroller pour ouvr
     let openedAt: number | null = null
     let from = 0
     let touchY: number | null = null
-    const atBottom = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+    const parent = scrollParent(section.current)
+    const atBottom = () => {
+      const { at, limit } = scrollState(parent)
+      return at >= limit - 2
+    }
 
     const onWheel = (event: WheelEvent) => {
       if (atBottom() && event.deltaY > 0) wheel += event.deltaY
@@ -91,7 +97,7 @@ export function HandoffZoom({ children, label = 'Continuez à scroller pour ouvr
   }, [])
 
   return (
-    <section className={`relative h-dvh overflow-hidden ${className ?? ''}`}>
+    <section ref={section} className={`relative h-[var(--scroll-view,100dvh)] overflow-hidden ${className ?? ''}`}>
       <div ref={screen} className="absolute inset-0 origin-center overflow-hidden" style={{ transform: `scale(${handoffSettings.rest})`, borderRadius: 20 }}>
         {children}
       </div>

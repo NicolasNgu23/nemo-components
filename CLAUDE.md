@@ -23,3 +23,5 @@ La boutique publique de composants animés de Nemo Studio. Chaque composant repr
 - Rien des sites d'origine copié tel quel (code, textes, images, logos, polices). La boutique est publique.
 - Tout se fait sur `main`, déployée par Vercel. Chaque commit et chaque push attendent l'accord de Nico. Conventional Commits en français.
 - Textes en français, sans tiret cadratin.
+- Une démo qui se joue au défilement porte `scrollDemo: true` dans sa fiche et se teste dans son encadré qui scrolle, en entier. Le composant lit sa boîte de défilement avec `@/lib/scroll-container`, jamais la fenêtre en dur.
+- Après chaque rendu ou modification, tester la démo dans le navigateur (rejouer plusieurs fois, scroller, cliquer, survoler) et regarder les captures avant de livrer.

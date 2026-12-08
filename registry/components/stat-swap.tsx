@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 
 import { statSwapFrame, statSwapLength } from '@/lib/stat-swap'
+import { onAnyScroll, scrollParent, scrollViewport } from '@/lib/scroll-container'
 
 export type SwapStat = { label: string; value: string }
 
@@ -81,17 +82,18 @@ export function StatSwap({
     let frame = 0
     const update = () => {
       frame = 0
-      paint(-section.getBoundingClientRect().top / window.innerHeight)
+      const viewport = scrollViewport(scrollParent(section))
+      paint(-(section.getBoundingClientRect().top - viewport.top) / viewport.height)
     }
     const onScroll = () => {
       frame ||= requestAnimationFrame(update)
     }
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const stopScroll = onAnyScroll(onScroll)
     window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
+      stopScroll()
       window.removeEventListener('resize', onScroll)
     }
   }, [isControlled, progress, sizesKey])
@@ -99,7 +101,7 @@ export function StatSwap({
   const panel = (
     <div
       ref={panelRef}
-      className={`w-full overflow-hidden ${isControlled ? 'relative h-full' : 'sticky top-0 h-svh'} ${className}`}
+      className={`w-full overflow-hidden ${isControlled ? 'relative h-full' : 'sticky top-0 h-[var(--scroll-view,100svh)]'} ${className}`}
     >
       {children && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center">
@@ -174,7 +176,7 @@ export function StatSwap({
 
   if (isControlled) return panel
   return (
-    <section ref={sectionRef} className="relative" style={{ height: `${(length + 1) * 100}svh` }}>
+    <section ref={sectionRef} className="relative" style={{ height: `calc(${length + 1} * var(--scroll-view, 100svh))` }}>
       {panel}
     </section>
   )

@@ -20,12 +20,14 @@ Le clone se construit directement dans `registry/` et sa démo dans `src/demos/d
 - Aucune dépendance npm nouvelle sans l'accord de Nico et une ligne dans `docs/DEPENDENCIES.md`.
 - Pas de variable CSS du thème, les courbes et couleurs s'écrivent en valeurs Tailwind arbitraires pour que le composant marche partout.
 - Toujours prévoir `prefers-reduced-motion`, et rien qui lise `window` pendant le rendu.
+- Un composant qui réagit au défilement lit la boîte qui défile autour de lui avec `@/lib/scroll-container` (`scrollParent`, `scrollViewport`, `scrollState`, `onAnyScroll`), jamais `window.scrollY` ni `window.innerHeight` en dur. Les hauteurs d'écran passent par `var(--scroll-view,100dvh)`. Il marche ainsi dans la page comme dans l'encadré de démo.
 
 ## 3. Le déclarer
 
 - Une entrée dans `registry.json` (fichiers, `target` en `@components/`, `@lib/`, `@hooks/`, `registryDependencies` vers `https://nemo-components.vercel.app/r/<item>.json`).
 - Une fiche dans `src/data/catalogue.ts` avec titre, description, étiquettes, site d'origine et valeurs mesurées par Reanimate.
 - La démo dans `src/demos/demos.tsx`.
+- Une démo qui se joue au défilement porte `scrollDemo: true` dans sa fiche. Elle s'affiche alors dans un encadré gris qui scrolle tout seul (80vh), et son contenu doit être assez haut pour jouer l'effet en entier, du début à la fin, sans dépendre de la hauteur de la page. Rien de la démo ne sort de l'encadré.
 
 ## 4. Ce qu'on ne reprend jamais
 
@@ -33,4 +35,6 @@ Ni le code d'un site tiers copié tel quel, ni ses textes, images, logos ou poli
 
 ## 5. Vérifier et livrer
 
-`pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`. Montrer à Nico la démo et le tableau de comparaison de Reanimate, puis attendre son accord avant de committer et de pousser (le push sur `main` publie la boutique).
+`pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`.
+
+Après chaque rendu ou chaque modification, tester la démo dans le navigateur (Playwright sur `pnpm dev`) avant de la montrer. Jouer chaque interaction pour de vrai et plusieurs fois de suite. Rejouer au moins trois fois, scroller l'encadré du haut jusqu'en bas, cliquer, survoler, passer la molette. Faire des captures à plusieurs moments et les regarder. Un effet qui ne se voit qu'une fois ou qui ne se déclenche pas n'est pas livré. Montrer à Nico la démo et le tableau de comparaison de Reanimate, puis attendre son accord avant de committer et de pousser (le push sur `main` publie la boutique).

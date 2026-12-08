@@ -52,16 +52,17 @@ function MarqueeWordDemo() {
 
 function RideHeadingDemo() {
   return (
-    <div className="-mx-5 md:-mx-8">
-      <p className="px-5 py-10 text-sm text-black/50 md:px-8">Scrollez pour faire passer le titre.</p>
-      <RideHeading text="Un site sur mesure. Pas un (modèle) de plus." className="text-[clamp(3rem,12vw,10rem)] font-medium tracking-[-0.05em]" />
+    <div className="-mx-5 md:-mx-12">
+      <div className="h-[40vh]" />
+      <RideHeading text="Un site sur mesure. Pas un (modèle) de plus." height="240vh" className="text-[clamp(3rem,12vw,10rem)] font-medium tracking-[-0.05em]" />
+      <div className="h-[40vh]" />
     </div>
   )
 }
 
 function ScrollLettersDemo() {
   return (
-    <div className="flex flex-col gap-[40vh] py-[30vh]">
+    <div className="flex flex-col gap-[50vh] pt-[60vh] pb-[40vh]">
       <ScrollLetters text={'Nous comprenons\nvotre métier'} className={title} />
       <ScrollLetters text={'puis nous lui donnons\nune vitrine'} variant="scatter" className={title} />
     </div>
@@ -116,12 +117,12 @@ function PillSwitchDemo() {
 
 function ScrollRulerDemo() {
   return (
-    <div className="py-10">
-      <ScrollRuler />
-      <p className="max-w-[460px] text-lg text-black/60">
-        La règle est collée au bord droit de cette page. Scrollez pour la voir s’allonger, ou saisissez-la pour vous déplacer.
+    <div>
+      <ScrollRuler position="box" className="-mr-5 md:-mr-12" />
+      <p className="max-w-[460px] py-10 text-lg text-black/60">
+        La règle est collée au bord droit de cet encadré. Scrollez pour la voir s’allonger, ou saisissez-la pour vous déplacer.
       </p>
-      <div className="h-[200vh]" />
+      <div className="h-[240vh]" />
     </div>
   )
 }
@@ -223,8 +224,8 @@ function LoaderCounterDemo() {
 function HandoffZoomDemo() {
   const [key, setKey] = useState(0)
   return (
-    <div className="-mx-5 md:-mx-8">
-      <p className="px-5 py-10 text-sm text-black/50 md:px-8">Descendez tout en bas, puis continuez à scroller.</p>
+    <div className="-mx-5 md:-mx-12">
+      <p className="px-5 py-10 text-sm text-black/50 md:px-12">Descendez tout en bas, puis continuez à scroller.</p>
       <div className="h-[60vh]" />
       <HandoffZoom key={key} onOpen={() => setTimeout(() => setKey((value) => value + 1), 800)} className="bg-ink">
         <div className="grid h-full place-items-center bg-muted">

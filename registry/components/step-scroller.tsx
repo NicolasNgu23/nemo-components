@@ -11,6 +11,8 @@ type StepScrollerProps = {
   className?: string
 }
 
+const stepDistance = 80
+
 // Une liste d'étapes numérotées qui défile dans une fenêtre étroite pour garder l'étape choisie au centre.
 // Les autres pâlissent selon leur distance et une règle graduée à gauche suit la position.
 export function StepScroller({ steps, value, onChange, className }: StepScrollerProps) {
@@ -18,6 +20,51 @@ export function StepScroller({ steps, value, onChange, className }: StepScroller
   const list = useRef<HTMLOListElement>(null)
   const thumb = useRef<HTMLSpanElement>(null)
   const place = useRef({ x: value, v: 0 })
+  const latest = useRef({ value, onChange, count: steps.length })
+
+  useEffect(() => {
+    latest.current = { value, onChange, count: steps.length }
+  }, [value, onChange, steps.length])
+
+  // La molette et le doigt font avancer d'une étape tous les 80 px. Aux deux bouts, le geste est rendu à la
+  // page pour ne pas la bloquer.
+  useEffect(() => {
+    const element = view.current
+    if (!element) return
+    let pending = 0
+    let touchY: number | null = null
+    const push = (delta: number, event: Event) => {
+      const { value: current, onChange: change, count } = latest.current
+      const isLeaving = (delta < 0 && current === 0) || (delta > 0 && current === count - 1)
+      if (isLeaving) {
+        pending = 0
+        return
+      }
+      event.preventDefault()
+      pending += delta
+      if (Math.abs(pending) < stepDistance) return
+      const next = Math.max(0, Math.min(count - 1, current + Math.sign(pending)))
+      pending = 0
+      latest.current = { ...latest.current, value: next }
+      change(next)
+    }
+    const onWheel = (event: WheelEvent) => push(event.deltaY, event)
+    const onTouchStart = (event: TouchEvent) => (touchY = event.touches[0]?.clientY ?? null)
+    const onTouchMove = (event: TouchEvent) => {
+      const y = event.touches[0]?.clientY
+      if (touchY === null || y === undefined) return
+      push(touchY - y, event)
+      touchY = y
+    }
+    element.addEventListener('wheel', onWheel, { passive: false })
+    element.addEventListener('touchstart', onTouchStart, { passive: true })
+    element.addEventListener('touchmove', onTouchMove, { passive: false })
+    return () => {
+      element.removeEventListener('wheel', onWheel)
+      element.removeEventListener('touchstart', onTouchStart)
+      element.removeEventListener('touchmove', onTouchMove)
+    }
+  }, [])
 
   useEffect(() => {
     const frameElement = view.current

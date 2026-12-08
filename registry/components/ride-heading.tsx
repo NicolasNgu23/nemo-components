@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { prefersReducedMotion } from '@/lib/animate-to'
 import { riseStyle, springEase, springStep } from '@/lib/letter-reveal'
 import { letterWindow, rideOffset } from '@/lib/ride-heading'
+import { scrollParent, scrollViewport } from '@/lib/scroll-container'
 
 type RideHeadingProps = {
   text: string
@@ -28,16 +29,17 @@ export function RideHeading({ text, height = '300vh', className }: RideHeadingPr
     let state = { x: 0, v: 0 }
     let last = performance.now()
     let frame = 0
+    const parent = scrollParent(root)
 
     const tick = (now: number) => {
       const seconds = Math.min(0.1, (now - last) / 1000)
       last = now
       const rect = root.getBoundingClientRect()
-      const view = window.innerHeight
-      const target = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - view)))
+      const { top, height: view } = scrollViewport(parent)
+      const target = Math.min(1, Math.max(0, -(rect.top - top) / Math.max(1, rect.height - view)))
       state = reduced ? { x: target, v: 0 } : springStep(state, target, seconds, 7)
       const progress = state.x
-      const viewport = window.innerWidth
+      const viewport = heading.parentElement?.clientWidth ?? window.innerWidth
       const width = heading.offsetWidth
       heading.style.transform = `translateX(${rideOffset(progress, viewport, width).toFixed(2)}px)`
       for (const letter of letters) {
@@ -55,7 +57,7 @@ export function RideHeading({ text, height = '300vh', className }: RideHeadingPr
 
   return (
     <section ref={section} className="relative" style={{ height }}>
-      <div className="sticky top-0 flex h-dvh items-center justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-[var(--scroll-view,100dvh)] items-center justify-center overflow-hidden">
         <h2 ref={line} aria-label={text} className={`whitespace-nowrap will-change-transform ${className ?? ''}`}>
           {Array.from(text).map((letter, index) => (
             <span key={index} aria-hidden="true" data-letter className="inline-block whitespace-pre opacity-0" style={{ transformOrigin: '50% 0%' }}>

@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, ArrowUpRightIcon } from 'lucide-react'
+import { ArrowLeftIcon, ArrowUpRightIcon, MouseIcon } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { Link, useParams } from 'react-router'
 
 import InstallCommand from '@site/components/InstallCommand'
@@ -54,9 +55,22 @@ export default function ComponentPage() {
             </div>
           </div>
         </div>
-        <section className="mt-14 rounded-[2rem] bg-muted px-5 md:px-12">
-          <Demo />
-        </section>
+        {item.scrollDemo ? (
+          <section
+            className="relative mt-14 h-[80vh] overflow-y-auto overscroll-contain rounded-[2rem] bg-muted px-5 md:px-12"
+            style={{ '--scroll-view': '80vh' } as CSSProperties}
+          >
+            <p className="flex items-center gap-2 pt-6 text-sm text-black/50">
+              <MouseIcon className="size-4" />
+              {catalogue.scrollHint}
+            </p>
+            <Demo />
+          </section>
+        ) : (
+          <section className="mt-14 rounded-[2rem] bg-muted px-5 md:px-12">
+            <Demo />
+          </section>
+        )}
       </main>
     </>
   )

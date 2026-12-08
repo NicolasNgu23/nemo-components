@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { useInView } from '@/hooks/use-in-view'
 import { groupLines, lineDelay } from '@/lib/reveal-lines'
@@ -17,6 +17,18 @@ export function RevealLines({ text, as: Tag = 'p', className, isReplayed = false
   const isInView = useInView(ref, 0.3, isReplayed)
   const words = text.split(' ')
   const [lines, setLines] = useState<number[][] | null>(null)
+  // Les lignes doivent être peintes une fois en bas avant de pouvoir monter, sinon la transition est sautée
+  // quand l'élément est déjà à l'écran au montage (un rejeu par exemple).
+  const [armedFor, setArmedFor] = useState<number[][] | null>(null)
+  const isShown = isInView && lines !== null && armedFor === lines
+
+  useEffect(() => {
+    if (!lines) return
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setArmedFor(lines))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [lines])
 
   useLayoutEffect(() => {
     const element = ref.current
@@ -56,7 +68,7 @@ export function RevealLines({ text, as: Tag = 'p', className, isReplayed = false
             <span key={lineIndex} aria-hidden="true" className="block [clip-path:inset(0_-0.15em_-0.2em)]">
               <span
                 className={`block transition-[translate] duration-[800ms] ease-[cubic-bezier(0.215,0.61,0.355,1)] motion-reduce:translate-y-0 motion-reduce:transition-none ${
-                  isInView ? 'translate-y-0' : 'translate-y-[120%]'
+                  isShown ? 'translate-y-0' : 'translate-y-[120%]'
                 }`}
                 style={{ transitionDelay: `${lineDelay(lineIndex)}ms` }}
               >

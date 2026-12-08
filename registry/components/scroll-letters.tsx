@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 
 import { prefersReducedMotion } from '@/lib/animate-to'
 import { letterTimeline, riseStyle, scatterStyle, springEase, springStep } from '@/lib/letter-reveal'
+import { scrollParent, scrollViewport } from '@/lib/scroll-container'
 
 type ScrollLettersProps = {
   text: string
@@ -85,13 +86,14 @@ export function ScrollLetters({
       }
     }
 
+    const parent = scrollParent(element)
     let state = { x: 0, v: 0 }
     const tick = (now: number) => {
       const seconds = Math.min(0.1, (now - last) / 1000)
       last = now
-      const rect = element.getBoundingClientRect()
-      const view = window.innerHeight
-      const target = Math.min(1, Math.max(0, (view - rect.top) / (view * distance)))
+      const viewport = scrollViewport(parent)
+      const top = element.getBoundingClientRect().top - viewport.top
+      const target = Math.min(1, Math.max(0, (viewport.height - top) / (viewport.height * distance)))
       state = springStep(state, target, seconds, 3)
       if (Math.abs(state.x - target) < 1e-5 && Math.abs(state.v) < 1e-4) state = { x: target, v: 0 }
       paint(Math.min(state.x, 1) * total)
