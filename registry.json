@@ -898,6 +898,52 @@
           "target": "@lib/distort-image.ts"
         }
       ]
+    },
+    {
+      "name": "scroll-story",
+      "type": "registry:component",
+      "title": "Fil continu au défilement",
+      "description": "Une page tenue par un seul fil : les mêmes affiches WebGL changent de forme d’une scène à l’autre au défilement, et le texte suit.",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "path": "registry/components/scroll-story.tsx",
+          "type": "registry:component",
+          "target": "@components/scroll-story.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/letter-reveal.ts",
+          "type": "registry:lib",
+          "target": "@lib/letter-reveal.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/poster-layouts.ts",
+          "type": "registry:lib",
+          "target": "@lib/poster-layouts.ts"
+        },
+        {
+          "path": "registry/lib/scroll-container.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-container.ts"
+        },
+        {
+          "path": "registry/lib/scroll-story.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-story.ts"
+        }
+      ]
     }
   ]
 }

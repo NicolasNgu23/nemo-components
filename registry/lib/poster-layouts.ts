@@ -1,6 +1,6 @@
 import { pseudoRandom } from '@/lib/letter-reveal'
 
-export type PosterLayoutName = 'carousel' | 'ring' | 'grid' | 'wall' | 'roll' | 'field'
+export type PosterLayoutName = 'carousel' | 'ring' | 'grid' | 'wall' | 'roll' | 'field' | 'stack' | 'trail'
 
 export type Pose = { x: number; y: number; z: number; rx: number; ry: number; rz: number; scale: number }
 
@@ -73,6 +73,34 @@ export function posterLayout(name: PosterLayoutName, count: number): PosterLayou
         }),
       )
       return { poses, tilt: still, spin: { axis: 'y', speed: 0.05 } }
+    }
+    case 'stack': {
+      const poses = Array.from({ length: count }, (_, index) =>
+        pose({
+          x: (pseudoRandom(index * 5) - 0.5) * 0.5,
+          y: (pseudoRandom(index * 5 + 1) - 0.5) * 0.4,
+          z: index * 0.04,
+          rz: (pseudoRandom(index * 5 + 2) - 0.5) * 0.5,
+          scale: 1.15,
+        }),
+      )
+      return { poses, tilt: { x: 0, y: -0.35, z: 0 }, spin: { axis: 'z', speed: 0 } }
+    }
+    case 'trail': {
+      const span = Math.max(7, count * 0.75)
+      const poses = Array.from({ length: count }, (_, index) => {
+        const along = count > 1 ? index / (count - 1) : 0.5
+        const wave = along * Math.PI * 2.2
+        return pose({
+          x: (along - 0.5) * span,
+          y: Math.sin(wave) * 1.1,
+          z: Math.cos(wave) * 1.4 - 0.6,
+          ry: -0.45 + Math.cos(wave) * 0.3,
+          rz: Math.sin(wave) * 0.15,
+          scale: 1,
+        })
+      })
+      return { poses, tilt: { x: 0.2, y: 0, z: -0.08 }, spin: { axis: 'y', speed: 0 } }
     }
   }
 }

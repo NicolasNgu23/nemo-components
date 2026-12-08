@@ -53,3 +53,31 @@ describe('blendPose', () => {
     expect(blendPose(from, to, 0.5)).toEqual({ x: 1, y: 2, z: -1, rx: 0.5, ry: 0.5, rz: 0.5, scale: 2 })
   })
 })
+
+describe('dispositions du fil continu', () => {
+  test('la pile superpose les affiches au centre, chacune un peu plus haut que la précédente', () => {
+    // Arrange
+    const count = 10
+
+    // Act
+    const { poses } = posterLayout('stack', count)
+
+    // Assert
+    expect(poses.every((pose) => Math.abs(pose.x) < 0.4 && Math.abs(pose.y) < 0.4)).toBe(true)
+    expect(poses[count - 1]!.z).toBeGreaterThan(poses[0]!.z)
+  })
+
+  test('le ruban traverse l’écran de gauche à droite en ondulant', () => {
+    // Arrange
+    const count = 12
+
+    // Act
+    const { poses } = posterLayout('trail', count)
+
+    // Assert
+    const xs = poses.map((pose) => pose.x)
+    expect(xs.every((x, index) => index === 0 || x > xs[index - 1]!)).toBe(true)
+    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(5)
+    expect(new Set(poses.map((pose) => pose.y.toFixed(2))).size).toBeGreaterThan(3)
+  })
+})

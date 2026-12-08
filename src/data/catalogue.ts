@@ -559,4 +559,19 @@ export const items: CatalogueItem[] = [
       'Shaders écrits par Nemo, ceux du site ne sont pas repris.',
     ],
   },
+  {
+    name: 'scroll-story',
+    scrollDemo: true,
+    title: 'Fil continu au défilement',
+    description:
+      'Toute une page tenue par un seul fil. La scène reste collée à l’écran et les mêmes affiches passent d’une forme à la suivante pendant qu’on scrolle, du carrousel au mur, au ruban, à l’anneau puis à la pile, chacune un peu après sa voisine. Le texte de chaque scène entre et sort au même rythme.',
+    tags: ['Défilement', 'WebGL', 'three.js', 'Transition'],
+    origin: { label: 'premotio.com, la page d’accueil entière', url: 'https://premotio.com/' },
+    values: [
+      'Une seule scène collée sur toute la page, rien n’est minuté, tout est piloté par le défilement.',
+      'Changement de forme sur la première moitié de chaque scène, les affiches partent sur un quart de scène les unes après les autres.',
+      'Texte qui entre sur les 18 premiers pour cent de la scène et sort sur les 18 derniers, 60 px de course.',
+      'Défilement adouci par un ressort de raideur 6, comme le lissage de la molette du site.',
+    ],
+  },
 ]

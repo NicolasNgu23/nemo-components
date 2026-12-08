@@ -18,6 +18,7 @@ import { RideHeading } from '@/components/ride-heading'
 import { RollLink } from '@/components/roll-link'
 import { ScrollLetters } from '@/components/scroll-letters'
 import { ScrollRuler } from '@/components/scroll-ruler'
+import { ScrollStory, type StoryScene } from '@/components/scroll-story'
 import { StepScroller } from '@/components/step-scroller'
 import type { DistortMode } from '@/lib/distort-image'
 import type { PosterLayoutName } from '@/lib/poster-layouts'
@@ -297,6 +298,69 @@ function DistortImageDemo() {
   )
 }
 
+const storyTitle = 'text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[0.95] font-medium tracking-[-0.05em]'
+const storyScenes: StoryScene[] = [
+  {
+    layout: 'carousel',
+    length: 1.2,
+    place: { y: 0.4, scale: 1.25 },
+    content: (
+      <div className="flex h-full flex-col justify-end p-8 md:p-12">
+        <p className={storyTitle}>Un site qui se raconte</p>
+        <p className="mt-4 max-w-[360px] text-black/60">Scrollez, tout suit le même fil.</p>
+      </div>
+    ),
+  },
+  {
+    layout: 'wall',
+    place: { x: -2.2, scale: 0.85 },
+    content: (
+      <div className="ml-auto flex h-full max-w-[46%] flex-col justify-center p-8 md:p-12">
+        <p className={storyTitle}>Tout part de votre histoire</p>
+        <p className="mt-4 text-black/60">On écoute d’abord, on dessine ensuite.</p>
+      </div>
+    ),
+  },
+  {
+    layout: 'trail',
+    place: { y: -0.9 },
+    content: (
+      <div className="p-8 md:p-12">
+        <p className={storyTitle}>Chaque étape s’enchaîne</p>
+      </div>
+    ),
+  },
+  {
+    layout: 'ring',
+    place: { x: 2, scale: 0.8 },
+    content: (
+      <div className="flex h-full max-w-[50%] flex-col justify-center p-8 md:p-12">
+        <p className={storyTitle}>Rien n’est laissé au hasard</p>
+        <p className="mt-4 text-black/60">Chaque détail bouge pour une raison.</p>
+      </div>
+    ),
+  },
+  {
+    layout: 'stack',
+    length: 1.3,
+    place: { y: 0.3, scale: 1.4 },
+    content: (
+      <div className="flex h-full items-end justify-center p-8 md:p-12">
+        <p className={storyTitle}>Puis on livre.</p>
+      </div>
+    ),
+  },
+]
+
+function ScrollStoryDemo() {
+  const images = useMemo(() => demoPosters(16), [])
+  return (
+    <div className="-mx-5 md:-mx-12">
+      <ScrollStory images={images} scenes={storyScenes} />
+    </div>
+  )
+}
+
 export const premotioDemos: Record<string, ComponentType> = {
   'marquee-word': MarqueeWordDemo,
   'ride-heading': RideHeadingDemo,
@@ -316,6 +380,7 @@ export const premotioDemos: Record<string, ComponentType> = {
   'poster-morph': PosterMorphDemo,
   'poster-vortex': PosterVortexDemo,
   'distort-image': DistortImageDemo,
+  'scroll-story': ScrollStoryDemo,
 }
 
 function Small({ children }: { children: ReactNode }) {
@@ -422,6 +487,7 @@ export const premotioPreviews: Record<string, ComponentType> = {
   'poster-morph': () => <MorphPreview />,
   'poster-vortex': () => <VortexPreview />,
   'distort-image': () => <DistortPreview />,
+  'scroll-story': () => <MorphPreview layout="trail" />,
 }
 
 function StepScrollerPreview() {
@@ -429,9 +495,9 @@ function StepScrollerPreview() {
   return <StepScroller steps={steps} value={value} onChange={setValue} />
 }
 
-function MorphPreview() {
+function MorphPreview({ layout = 'carousel' }: { layout?: PosterLayoutName }) {
   const images = useMemo(() => demoPosters(12), [])
-  return <PosterMorph images={images} layout="carousel" className="h-full" />
+  return <PosterMorph images={images} layout={layout} className="h-full" />
 }
 
 function VortexPreview() {
