@@ -311,4 +311,241 @@ export const items: CatalogueItem[] = [
       'Sans animation si l’appareil les désactive, la pile s’affiche posée.',
     ],
   },
+  {
+    name: 'marquee-word',
+    title: 'Mot qui défile',
+    description:
+      'Un mot qui défile en boucle dans sa propre largeur, entre deux parenthèses qui restent en place. Idéal au bout d’un grand titre.',
+    tags: ['Texte', 'Boucle', 'Titre'],
+    origin: { label: 'premotio.com, titre d’accueil', url: 'https://premotio.com/' },
+    values: [
+      'Le mot est posé deux fois, la piste glisse de −50 % en 3 s, linéaire, en boucle.',
+      '0,25 em d’espace après chaque mot, découpe à la largeur du mot.',
+      'Animation coupée si l’appareil les désactive.',
+    ],
+  },
+  {
+    name: 'ride-heading',
+    title: 'Titre qui traverse',
+    description:
+      'Un titre sur une seule ligne, plus large que l’écran, qui le traverse de droite à gauche pendant qu’on scrolle. Chaque lettre monte à sa place au moment où elle entre dans le champ.',
+    tags: ['Défilement', 'Texte', 'Sticky'],
+    origin: { label: 'premotio.com, « Take the shortcut »', url: 'https://premotio.com/' },
+    values: [
+      'Trajet de +(écran + titre)/2 à −(écran + titre)/2 sur la hauteur de la section.',
+      'Fenêtre de chaque lettre calée sur son centre, longue de 0,55 écran.',
+      'Lettres de 50 % plus bas et 1,4 fois plus hautes vers leur place, courbe ressort (amortissement 0,5).',
+      'Position lissée par un ressort critique de raideur 7.',
+    ],
+  },
+  {
+    name: 'scroll-letters',
+    title: 'Lettres au défilement',
+    description:
+      'Un titre révélé lettre par lettre et accroché au défilement. En montée, chaque lettre sort de plus bas en s’écrasant puis rebondit à sa place. Dans le désordre, elles grandissent dans un ordre tiré au hasard.',
+    tags: ['Texte', 'Défilement', 'Apparition'],
+    origin: { label: 'premotio.com, titres', url: 'https://premotio.com/' },
+    values: [
+      'Montée, 1,4 s par lettre, 25 ms entre deux lettres, de translateY 50 % et scaleY 1,4 vers leur place.',
+      'Courbe ressort amorti à 0,5, posé à 85 % de la durée. Fondu en smoothstep entre 3 % et 30 %.',
+      'Désordre, lettres de 75 % à 100 % de taille, départs répartis sur 0,5 s, fondu en 0,5 s.',
+      'En mode scroll, retard par un ressort critique de raideur 3. Mode view pour jouer à l’arrivée.',
+    ],
+  },
+  {
+    name: 'reveal-lines',
+    title: 'Lignes qui montent',
+    description:
+      'Un paragraphe qui sort de sous chacune de ses lignes, l’une juste après l’autre. Les lignes suivent la mise en page réelle et se recalculent si la largeur change.',
+    tags: ['Texte', 'Apparition'],
+    origin: { label: 'premotio.com, paragraphes', url: 'https://premotio.com/' },
+    values: [
+      'Chaque ligne monte de 120 % en 800 ms, courbe power3.out.',
+      '40 ms entre deux lignes, masque élargi de 0,15 em sur les côtés.',
+      'Déclenché quand 30 % du texte est visible.',
+    ],
+  },
+  {
+    name: 'roll-link',
+    title: 'Lien à rouleau',
+    description:
+      'Au survol, les lettres du lien partent vers le haut en s’étirant pendant qu’une copie monte de dessous avec un léger rebond. À la sortie, le mouvement se rejoue dans l’autre sens.',
+    tags: ['Survol', 'Lien', 'Texte'],
+    origin: { label: 'premotio.com, menu et pied de page', url: 'https://premotio.com/' },
+    values: [
+      'Départ vers −135 % avec scaleY 1,3, 450 ms, power3.out.',
+      'Arrivée depuis +135 %, 700 ms, back.out(1.7).',
+      '25 ms entre deux lettres. Reprise fluide si le pointeur ressort en cours de route.',
+    ],
+  },
+  {
+    name: 'arrow-button',
+    title: 'Bouton à flèche élastique',
+    description:
+      'Au survol, la flèche tire la pilule du bouton qui s’étire de son côté, puis la flèche s’envole et la pilule revient en ressort. Une nouvelle flèche entre de l’autre côté du texte.',
+    tags: ['Survol', 'Bouton', 'Ressort'],
+    origin: { label: 'premotio.com, boutons', url: 'https://premotio.com/' },
+    values: [
+      'Tirée de 10 px en 180 ms, power2.in, la pilule s’aplatit de 0,3 % par pixel.',
+      'Retour en elastic.out(1, 0.32) sur 750 ms.',
+      'Envol de la flèche en 140 ms, glissement du texte et de la nouvelle flèche en 320 ms, power3.out.',
+    ],
+  },
+  {
+    name: 'pill-switch',
+    title: 'Sélecteur à pastille',
+    description:
+      'Un sélecteur dont la pastille sombre glisse sous l’option choisie en s’étirant. Le texte passe en blanc pile sous la pastille, grâce à une copie claire découpée à sa forme.',
+    tags: ['Sélecteur', 'Clic', 'Clavier'],
+    origin: { label: 'premotio.com, Off Flare Prism Bend', url: 'https://premotio.com/' },
+    values: [
+      'Les deux bords de la pastille bougent séparément, celui qui mène part le premier.',
+      '420 ms par bord, power3.out, 90 ms de retard pour le bord qui suit (choix Nemo, le site le pilote au défilement).',
+      'Navigation aux flèches du clavier, rôle radiogroup.',
+    ],
+  },
+  {
+    name: 'scroll-ruler',
+    title: 'Règle de défilement',
+    description:
+      'Une règle graduée collée au bord droit qui sert de barre de défilement. Quand on scrolle, les traits sous la position courante s’allongent et foncent, puis tout se range une seconde après. On peut la saisir.',
+    tags: ['Défilement', 'Canvas', 'Navigation'],
+    origin: { label: 'premotio.com, bord droit', url: 'https://premotio.com/' },
+    values: [
+      'Un trait tous les 11 px, 10 unités au repos et 20 sous le repère.',
+      'Repère long d’au moins 88 px, retombée en cosinus sur 55 px.',
+      'Apparition en 300 ms power3.out, rangement après 1 s en power3.in.',
+    ],
+  },
+  {
+    name: 'category-picker',
+    title: 'Liste à flèche',
+    description:
+      'Une liste de grands mots. Une flèche glisse jusqu’à celui qu’on choisit, ses lettres s’écartent en vague pour lui faire de la place, et les autres s’effacent selon leur distance.',
+    tags: ['Liste', 'Clic', 'Ressort'],
+    origin: { label: 'premotio.com, catégories', url: 'https://premotio.com/' },
+    values: [
+      'Opacité 1 − 0,4 × distance jusqu’à 1, puis 0,7 − 0,1 × distance, jamais sous 0,1.',
+      'Décalage des lettres en smoothstep, vague de 0,2 de la dernière vers la première.',
+      'Position suivie par un ressort critique de raideur 9.',
+    ],
+  },
+  {
+    name: 'step-scroller',
+    title: 'Étapes qui défilent',
+    description:
+      'Des étapes numérotées dans une fenêtre étroite qui garde l’étape choisie au centre. Les autres pâlissent et une règle graduée à gauche suit la position.',
+    tags: ['Liste', 'Étapes', 'Ressort'],
+    origin: { label: 'premotio.com, « Swap the media »', url: 'https://premotio.com/' },
+    values: [
+      'Position suivie par un ressort critique de raideur 9.',
+      'Opacité selon la distance, jamais sous 0,15.',
+      'Règle à un trait tous les 11 px. Mise en page approchée, le site la pilote au défilement.',
+    ],
+  },
+  {
+    name: 'bobbing-pills',
+    title: 'Pastilles flottantes',
+    description:
+      'Des pastilles posées de travers qui flottent doucement, chacune à son rythme, et apparaissent en grandissant l’une après l’autre.',
+    tags: ['Boucle', 'Décor', 'Apparition'],
+    origin: { label: 'premotio.com, section MCP', url: 'https://premotio.com/' },
+    values: [
+      'Flottement de ±5 px, ease-in-out, aller-retour en 2,8 s, 3,3 s et 3 s.',
+      'Décalages de 0, −1,2 s et −2,1 s, inclinaisons de −5°, 3° et −2°.',
+      'Apparition de 60 % à 100 % de taille, 120 ms entre deux pastilles.',
+    ],
+  },
+  {
+    name: 'chat-playback',
+    title: 'Conversation jouée',
+    description:
+      'Une conversation avec un agent qui se joue toute seule. Le message se tape avec un curseur qui clignote, part dans la conversation, l’outil appelé s’affiche puis la réponse. Les anciens échanges pâlissent.',
+    tags: ['Démo', 'Boucle', 'IA'],
+    origin: { label: 'premotio.com, démo MCP', url: 'https://premotio.com/' },
+    values: [
+      'Curseur qui clignote en 1,06 s, step-end.',
+      'Frappe à 38 ms par lettre, outil 500 ms après l’envoi, réponse 900 ms plus tard (choix Nemo, le site la pilote au défilement).',
+      'Anciens échanges à 45 % d’opacité, boucle à l’écran.',
+    ],
+  },
+  {
+    name: 'format-frame',
+    title: 'Cadre de format',
+    description:
+      'Un cadre central qui change de proportions en douceur, entouré de repères en pointillés, un carré et un paysage, découpés autour de lui.',
+    tags: ['Média', 'Format', 'Transition'],
+    origin: { label: 'premotio.com, export', url: 'https://premotio.com/' },
+    values: [
+      'Repères en pointillés à 35 % d’opacité, carré à 80,84 % et paysage à 55,36 % de la hauteur.',
+      'Changement de format en 600 ms, power3.inOut.',
+    ],
+  },
+  {
+    name: 'loader-counter',
+    title: 'Chargement à rouleaux',
+    description:
+      'Un écran de chargement dont le pourcentage rattrape le vrai chargement en douceur. Chaque chiffre qui change roule vers le haut en s’étirant, puis l’écran s’efface à 100.',
+    tags: ['Chargement', 'Chiffres'],
+    origin: { label: 'premotio.com, chargement', url: 'https://premotio.com/' },
+    values: [
+      'Vitesse entre la moitié de la course par seconde et la course entière en 1,2 s, selon le retard.',
+      'Chiffres de −135 % et scaleY 1,3, 450 ms, power3.out, 25 ms entre deux chiffres.',
+      'Pause de 200 ms à 100, puis fondu de 300 ms.',
+    ],
+  },
+  {
+    name: 'handoff-zoom',
+    title: 'Fin de page qui s’ouvre',
+    description:
+      'Un aperçu attend en fin de page aux deux tiers de sa taille. Si on continue à scroller, une capsule se remplit et l’aperçu grossit, puis il s’agrandit jusqu’à remplir l’écran et ouvre la suite.',
+    tags: ['Défilement', 'Fin de page', 'Ressort'],
+    origin: { label: 'premotio.com, ouverture de l’app', url: 'https://premotio.com/' },
+    values: [
+      'Aperçu à 66 %, rayon 20 px qui s’efface en racine carrée.',
+      '700 px de molette pour remplir, vidange en 0,9 s après 90 ms sans molette.',
+      'Barre suivie par un ressort (pulsation 9, amortissement 0,8), aperçu grossi de 30 % au plus avant l’ouverture.',
+    ],
+  },
+  {
+    name: 'poster-morph',
+    title: 'Affiches qui changent de forme',
+    description:
+      'Une scène WebGL d’affiches qui passent d’une disposition à l’autre : carrousel, anneau, grille, mur penché, tambour ou champ en profondeur. Chaque affiche part un peu après la précédente et l’ensemble suit le pointeur.',
+    tags: ['WebGL', 'three.js', 'Transition'],
+    origin: { label: 'premotio.com, catégories et mur d’affiches', url: 'https://premotio.com/' },
+    values: [
+      'Passage d’une disposition à l’autre en 1,1 s, courbe power3.inOut, 22 ms entre deux affiches.',
+      'Carrousel en cylindre qui tourne à 0,18 rad/s, anneau à plat à 0,12 rad/s, tambour autour de l’axe horizontal.',
+      'Mur penché de −0,75 rad et 0,55 rad, inclinaison de 0,12 rad selon le pointeur.',
+      'Recréation Nemo, le site utilise son propre moteur de rendu.',
+    ],
+  },
+  {
+    name: 'poster-vortex',
+    title: 'Tourbillon d’affiches',
+    description:
+      'Des affiches qui arrivent du fond en tourbillonnant autour de l’axe de la caméra puis la dépassent. Plus une affiche va vite à l’écran, plus elle laisse une traîne qui sépare le rouge, le vert et le bleu.',
+    tags: ['WebGL', 'three.js', 'Boucle'],
+    origin: { label: 'premotio.com, accueil', url: 'https://premotio.com/' },
+    values: [
+      'Trajet de −28 à +6 unités en 9 s, 0,6 tour autour de l’axe.',
+      'Fondu sur les 18 premiers et les 10 derniers pour cent du trajet.',
+      'Traîne de 8 lectures proportionnelle à la vitesse à l’écran, couleurs décalées de 35 %.',
+      'Recréation Nemo, mesurée à l’œil sur la page.',
+    ],
+  },
+  {
+    name: 'distort-image',
+    title: 'Image déformée',
+    description:
+      'Une image passée dans un shader. Éclat l’étire en rayons depuis un point, Prisme sépare ses couleurs, Courbe la gonfle comme une loupe. Le point suit le pointeur et le changement d’effet se fait en fondu.',
+    tags: ['WebGL', 'Shader', 'Image'],
+    origin: { label: 'premotio.com, « Distort anything »', url: 'https://premotio.com/' },
+    values: [
+      'Intensité de 0 à 300 %, comme sur le site.',
+      'Éclat en 24 lectures le long du rayon, Prisme décalé de 4,5 % par 100 %, Courbe jusqu’à 35 % de grossissement.',
+      'Shaders écrits par Nemo, ceux du site ne sont pas repris.',
+    ],
+  },
 ]

@@ -11,3 +11,4 @@
 | vitest | dev | Les tests de la logique des composants | 2026-11-18 |
 | eslint, @eslint/js, typescript-eslint, eslint-plugin-react-hooks, globals | dev | Le lint | 2026-11-18 |
 | shadcn | dev | Génère les fichiers du registre dans `public/r/` au build | 2026-11-18 |
+| three, @types/three | prod | Les composants WebGL (anneau, mur et champ d’images, distorsions), accord de Nico | 2026-12-08 |

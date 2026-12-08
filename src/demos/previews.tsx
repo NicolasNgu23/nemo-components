@@ -22,6 +22,7 @@ import { ServiceList } from '@/components/service-list'
 import { SlimScrollbar } from '@/components/slim-scrollbar'
 import { TestimonialPile } from '@/components/testimonial-pile'
 import { ValidationRingLoop } from '@site/demos/validation-ring-loop'
+import { premotioPreviews } from '@site/demos/premotio-demos'
 
 function StackedCardsPreview() {
   return <StackLoop items={['01', '02', '03']} />
@@ -305,4 +306,5 @@ export const previews: Record<string, ComponentType> = {
   'validation-ring': ValidationRingPreview,
   'preview-card': PreviewCardPreview,
   'stack-loop': StackLoopPreview,
+  ...premotioPreviews,
 }

@@ -22,6 +22,7 @@ import { statSwapContent } from '@site/data/stat-swap'
 import { GlassBadge } from '@site/demos/glass-badge'
 import { TestimonialPile } from '@/components/testimonial-pile'
 import { ValidationRingLoop } from '@site/demos/validation-ring-loop'
+import { premotioDemos } from '@site/demos/premotio-demos'
 
 function StackedCardsDemo() {
   return (
@@ -483,4 +484,5 @@ export const demos: Record<string, ComponentType> = {
   'validation-ring': ValidationRingDemo,
   'preview-card': PreviewCardDemo,
   'stack-loop': StackLoopDemo,
+  ...premotioDemos,
 }

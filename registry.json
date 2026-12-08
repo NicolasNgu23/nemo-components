@@ -280,7 +280,9 @@
       "type": "registry:component",
       "title": "Logo qui éclot",
       "description": "Six points en anneau qui se referment en hexagone, éclosent en symbole, puis le symbole glisse et découvre le nom.",
-      "registryDependencies": ["https://nemo-components.vercel.app/r/use-in-view.json"],
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
       "files": [
         {
           "path": "registry/components/blooming-logo.tsx",
@@ -379,6 +381,481 @@
           "path": "registry/components/preview-card.tsx",
           "type": "registry:component",
           "target": "@components/preview-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee-word",
+      "type": "registry:component",
+      "title": "Mot qui défile",
+      "description": "Un mot qui défile en boucle entre deux parenthèses fixes.",
+      "files": [
+        {
+          "path": "registry/components/marquee-word.tsx",
+          "type": "registry:component",
+          "target": "@components/marquee-word.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ride-heading",
+      "type": "registry:component",
+      "title": "Titre qui traverse",
+      "description": "Un titre plus large que l’écran qui le traverse au défilement, lettre par lettre.",
+      "files": [
+        {
+          "path": "registry/components/ride-heading.tsx",
+          "type": "registry:component",
+          "target": "@components/ride-heading.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/letter-reveal.ts",
+          "type": "registry:lib",
+          "target": "@lib/letter-reveal.ts"
+        },
+        {
+          "path": "registry/lib/ride-heading.ts",
+          "type": "registry:lib",
+          "target": "@lib/ride-heading.ts"
+        }
+      ]
+    },
+    {
+      "name": "scroll-letters",
+      "type": "registry:component",
+      "title": "Lettres au défilement",
+      "description": "Un titre révélé lettre par lettre, accroché au défilement, en montée ou dans le désordre.",
+      "files": [
+        {
+          "path": "registry/components/scroll-letters.tsx",
+          "type": "registry:component",
+          "target": "@components/scroll-letters.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/letter-reveal.ts",
+          "type": "registry:lib",
+          "target": "@lib/letter-reveal.ts"
+        }
+      ]
+    },
+    {
+      "name": "reveal-lines",
+      "type": "registry:component",
+      "title": "Lignes qui montent",
+      "description": "Un paragraphe qui sort de sous chacune de ses lignes.",
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/reveal-lines.tsx",
+          "type": "registry:component",
+          "target": "@components/reveal-lines.tsx"
+        },
+        {
+          "path": "registry/lib/reveal-lines.ts",
+          "type": "registry:lib",
+          "target": "@lib/reveal-lines.ts"
+        }
+      ]
+    },
+    {
+      "name": "roll-link",
+      "type": "registry:component",
+      "title": "Lien à rouleau",
+      "description": "Un lien dont les lettres roulent vers le haut au survol.",
+      "files": [
+        {
+          "path": "registry/components/roll-link.tsx",
+          "type": "registry:component",
+          "target": "@components/roll-link.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        }
+      ]
+    },
+    {
+      "name": "arrow-button",
+      "type": "registry:component",
+      "title": "Bouton à flèche élastique",
+      "description": "Un bouton dont la flèche tire la pilule, qui revient en ressort.",
+      "files": [
+        {
+          "path": "registry/components/arrow-button.tsx",
+          "type": "registry:component",
+          "target": "@components/arrow-button.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/arrow-button.ts",
+          "type": "registry:lib",
+          "target": "@lib/arrow-button.ts"
+        }
+      ]
+    },
+    {
+      "name": "pill-switch",
+      "type": "registry:component",
+      "title": "Sélecteur à pastille",
+      "description": "Un sélecteur dont la pastille glisse en s’étirant, le texte passant en blanc dessous.",
+      "files": [
+        {
+          "path": "registry/components/pill-switch.tsx",
+          "type": "registry:component",
+          "target": "@components/pill-switch.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/pill-switch.ts",
+          "type": "registry:lib",
+          "target": "@lib/pill-switch.ts"
+        }
+      ]
+    },
+    {
+      "name": "scroll-ruler",
+      "type": "registry:component",
+      "title": "Règle de défilement",
+      "description": "Une barre de défilement en règle graduée qui s’allonge quand on scrolle.",
+      "files": [
+        {
+          "path": "registry/components/scroll-ruler.tsx",
+          "type": "registry:component",
+          "target": "@components/scroll-ruler.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/scroll-ruler.ts",
+          "type": "registry:lib",
+          "target": "@lib/scroll-ruler.ts"
+        }
+      ]
+    },
+    {
+      "name": "category-picker",
+      "type": "registry:component",
+      "title": "Liste à flèche",
+      "description": "Une liste de grands mots où une flèche glisse jusqu’au choix et écarte ses lettres.",
+      "files": [
+        {
+          "path": "registry/components/category-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/category-picker.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/letter-reveal.ts",
+          "type": "registry:lib",
+          "target": "@lib/letter-reveal.ts"
+        },
+        {
+          "path": "registry/lib/category-picker.ts",
+          "type": "registry:lib",
+          "target": "@lib/category-picker.ts"
+        }
+      ]
+    },
+    {
+      "name": "step-scroller",
+      "type": "registry:component",
+      "title": "Étapes qui défilent",
+      "description": "Des étapes numérotées qui gardent la choisie au centre, avec une règle graduée.",
+      "files": [
+        {
+          "path": "registry/components/step-scroller.tsx",
+          "type": "registry:component",
+          "target": "@components/step-scroller.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/letter-reveal.ts",
+          "type": "registry:lib",
+          "target": "@lib/letter-reveal.ts"
+        },
+        {
+          "path": "registry/lib/category-picker.ts",
+          "type": "registry:lib",
+          "target": "@lib/category-picker.ts"
+        }
+      ]
+    },
+    {
+      "name": "bobbing-pills",
+      "type": "registry:component",
+      "title": "Pastilles flottantes",
+      "description": "Des pastilles penchées qui flottent chacune à son rythme.",
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/bobbing-pills.tsx",
+          "type": "registry:component",
+          "target": "@components/bobbing-pills.tsx"
+        },
+        {
+          "path": "registry/lib/bobbing-pills.ts",
+          "type": "registry:lib",
+          "target": "@lib/bobbing-pills.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-playback",
+      "type": "registry:component",
+      "title": "Conversation jouée",
+      "description": "Une conversation avec un agent qui se tape et se joue toute seule.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://nemo-components.vercel.app/r/use-in-view.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/chat-playback.tsx",
+          "type": "registry:component",
+          "target": "@components/chat-playback.tsx"
+        },
+        {
+          "path": "registry/lib/chat-playback.ts",
+          "type": "registry:lib",
+          "target": "@lib/chat-playback.ts"
+        }
+      ]
+    },
+    {
+      "name": "format-frame",
+      "type": "registry:component",
+      "title": "Cadre de format",
+      "description": "Un cadre qui change de proportions entre des repères en pointillés.",
+      "files": [
+        {
+          "path": "registry/components/format-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/format-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loader-counter",
+      "type": "registry:component",
+      "title": "Chargement à rouleaux",
+      "description": "Un écran de chargement dont les chiffres du pourcentage roulent.",
+      "files": [
+        {
+          "path": "registry/components/loader-counter.tsx",
+          "type": "registry:component",
+          "target": "@components/loader-counter.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/loader-counter.ts",
+          "type": "registry:lib",
+          "target": "@lib/loader-counter.ts"
+        }
+      ]
+    },
+    {
+      "name": "handoff-zoom",
+      "type": "registry:component",
+      "title": "Fin de page qui s’ouvre",
+      "description": "Un aperçu en fin de page qui s’agrandit quand on continue à scroller.",
+      "files": [
+        {
+          "path": "registry/components/handoff-zoom.tsx",
+          "type": "registry:component",
+          "target": "@components/handoff-zoom.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/handoff-zoom.ts",
+          "type": "registry:lib",
+          "target": "@lib/handoff-zoom.ts"
+        }
+      ]
+    },
+    {
+      "name": "poster-morph",
+      "type": "registry:component",
+      "title": "Affiches qui changent de forme",
+      "description": "Une scène WebGL d’affiches qui passent du carrousel à l’anneau, à la grille, au mur penché ou au champ.",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "path": "registry/components/poster-morph.tsx",
+          "type": "registry:component",
+          "target": "@components/poster-morph.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/letter-reveal.ts",
+          "type": "registry:lib",
+          "target": "@lib/letter-reveal.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/poster-layouts.ts",
+          "type": "registry:lib",
+          "target": "@lib/poster-layouts.ts"
+        }
+      ]
+    },
+    {
+      "name": "poster-vortex",
+      "type": "registry:component",
+      "title": "Tourbillon d’affiches",
+      "description": "Des affiches qui arrivent du fond en tourbillonnant autour de la caméra, avec une traîne colorée.",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "path": "registry/components/poster-vortex.tsx",
+          "type": "registry:component",
+          "target": "@components/poster-vortex.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/letter-reveal.ts",
+          "type": "registry:lib",
+          "target": "@lib/letter-reveal.ts"
+        },
+        {
+          "path": "registry/lib/motion-eases.ts",
+          "type": "registry:lib",
+          "target": "@lib/motion-eases.ts"
+        },
+        {
+          "path": "registry/lib/poster-vortex.ts",
+          "type": "registry:lib",
+          "target": "@lib/poster-vortex.ts"
+        }
+      ]
+    },
+    {
+      "name": "distort-image",
+      "type": "registry:component",
+      "title": "Image déformée",
+      "description": "Une image passée dans un shader, en éclat, en prisme ou en courbe, avec une intensité réglable.",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "path": "registry/components/distort-image.tsx",
+          "type": "registry:component",
+          "target": "@components/distort-image.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/distort-image.ts",
+          "type": "registry:lib",
+          "target": "@lib/distort-image.ts"
         }
       ]
     }
