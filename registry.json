@@ -1002,6 +1002,57 @@
           "target": "@lib/scroll-container.ts"
         }
       ]
+    },
+    {
+      "name": "mac-dock",
+      "type": "registry:component",
+      "title": "Dock façon macOS",
+      "description": "Un dock flottant dont l’icône survolée grossit et monte sur un ressort, avec son nom au-dessus.",
+      "files": [
+        {
+          "path": "registry/components/mac-dock.tsx",
+          "type": "registry:component",
+          "target": "@components/mac-dock.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/spring-curve.ts",
+          "type": "registry:lib",
+          "target": "@lib/spring-curve.ts"
+        }
+      ]
+    },
+    {
+      "name": "circular-dock-menu",
+      "type": "registry:component",
+      "title": "Menu dock en arc",
+      "description": "Un bouton rond dont les options jaillissent en arc sur un ressort, du flou au net.",
+      "files": [
+        {
+          "path": "registry/components/circular-dock-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/circular-dock-menu.tsx"
+        },
+        {
+          "path": "registry/lib/animate-to.ts",
+          "type": "registry:lib",
+          "target": "@lib/animate-to.ts"
+        },
+        {
+          "path": "registry/lib/circular-dock.ts",
+          "type": "registry:lib",
+          "target": "@lib/circular-dock.ts"
+        },
+        {
+          "path": "registry/lib/spring-curve.ts",
+          "type": "registry:lib",
+          "target": "@lib/spring-curve.ts"
+        }
+      ]
     }
   ]
 }

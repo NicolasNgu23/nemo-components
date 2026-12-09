@@ -593,4 +593,32 @@ export const items: CatalogueItem[] = [
       'Seul le défilement pilote l’effet. Sur le site, ni le clic ni le survol ne changent le format.',
     ],
   },
+  {
+    name: 'mac-dock',
+    title: 'Dock façon macOS',
+    description:
+      'Un dock flottant en verre dépoli qui monte en fondu à l’arrivée. Au survol, l’icône grossit et monte sur un ressort qui rebondit, et son nom apparaît au-dessus. Au clic, elle se tasse. Séparateurs entre les groupes, version claire et sombre.',
+    tags: ['Navigation', 'Survol', 'Ressort'],
+    origin: { label: '21st.dev, « Mac OS Dock »', url: 'https://21st.dev/' },
+    values: [
+      'Arrivée de 50 px vers le haut en fondu, 500 ms.',
+      'Survol à 120 % et 8 px plus haut, ressort de raideur 400 et d’amortissement 17. Clic à 90 %.',
+      'Nom au-dessus, de 10 px plus bas vers sa place, ressort 500 et 25, fondu en 300 ms. Il s’affiche aussi au clavier.',
+      'Ressorts écrits en courbes CSS linear(), sans librairie d’animation.',
+    ],
+  },
+  {
+    name: 'circular-dock-menu',
+    title: 'Menu dock en arc',
+    description:
+      'Un gros bouton rond dont le plus se change en croix. À l’ouverture, les options jaillissent du bouton et se rangent en arc vers le haut à gauche, du flou au net, la plus proche d’abord. Un choix, un clic dehors ou Échap referment le menu.',
+    tags: ['Navigation', 'Menu', 'Ressort'],
+    origin: { label: '21st.dev, « Circular Dock Menu » de Sona UI', url: 'https://21st.dev/' },
+    values: [
+      'Arc de 500 px à −140° pour la première option jusqu’à 230 px à −104° pour la dernière, inclinaison de −12° à −3°.',
+      'Ouverture sur un ressort de raideur 420, amortissement 32, masse 0,8, depuis 56 % de taille, 8° et un flou de 10 px. 45 ms entre deux options, la dernière d’abord.',
+      'Fermeture en 200 ms ease-in-out vers 48 % et 10°, 25 ms entre deux options, la première d’abord.',
+      'Bouton de 96 px, survol à 104 %, clic à 94 %. Options survolées à 105 %, cliquées à 96 %.',
+    ],
+  },
 ]

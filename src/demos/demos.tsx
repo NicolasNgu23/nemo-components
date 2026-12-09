@@ -23,6 +23,7 @@ import { GlassBadge } from '@site/demos/glass-badge'
 import { TestimonialPile } from '@/components/testimonial-pile'
 import { ValidationRingLoop } from '@site/demos/validation-ring-loop'
 import { premotioDemos } from '@site/demos/premotio-demos'
+import { dockDemos } from '@site/demos/dock-demos'
 
 function StackedCardsDemo() {
   return (
@@ -485,4 +486,5 @@ export const demos: Record<string, ComponentType> = {
   'preview-card': PreviewCardDemo,
   'stack-loop': StackLoopDemo,
   ...premotioDemos,
+  ...dockDemos,
 }
