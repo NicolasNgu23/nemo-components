@@ -24,6 +24,7 @@ import { TestimonialPile } from '@/components/testimonial-pile'
 import { ValidationRingLoop } from '@site/demos/validation-ring-loop'
 import { premotioDemos } from '@site/demos/premotio-demos'
 import { dockDemos } from '@site/demos/dock-demos'
+import { busyLabelDemos } from '@site/demos/busy-label-demos'
 
 function StackedCardsDemo() {
   return (
@@ -487,4 +488,5 @@ export const demos: Record<string, ComponentType> = {
   'stack-loop': StackLoopDemo,
   ...premotioDemos,
   ...dockDemos,
+  ...busyLabelDemos,
 }

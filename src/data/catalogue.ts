@@ -621,4 +621,17 @@ export const items: CatalogueItem[] = [
       'Bouton de 96 px, survol à 104 %, clic à 94 %. Options survolées à 105 %, cliquées à 96 %.',
     ],
   },
+  {
+    name: 'busy-label',
+    title: 'Bouton en cours',
+    description:
+      'Le libellé d’un bouton pendant une action, une suppression par exemple. Trois petits points tombent l’un après l’autre, se posent, s’effacent et recommencent. Le bouton garde sa largeur entre les deux libellés.',
+    tags: ['Bouton', 'Chargement'],
+    values: [
+      'Chaque point tombe de 8 px en apparaissant, cycle de 1,4 s, courbe cubic-bezier(0.23, 1, 0.32, 1).',
+      'Posé de 24 % à 72 % du cycle, effacé à 88 %.',
+      '140 ms entre deux points. Points de 3 px, 2 px d’écart, couleur du texte.',
+      'Si l’appareil réduit les animations, les points clignotent sur place en 1,2 s, 200 ms d’écart.',
+    ],
+  },
 ]

@@ -1053,6 +1053,19 @@
           "target": "@lib/spring-curve.ts"
         }
       ]
+    },
+    {
+      "name": "busy-label",
+      "type": "registry:component",
+      "title": "Bouton en cours",
+      "description": "Le libellé d'un bouton pendant une action, avec trois points qui se déposent en boucle.",
+      "files": [
+        {
+          "path": "registry/components/busy-label.tsx",
+          "type": "registry:component",
+          "target": "@components/busy-label.tsx"
+        }
+      ]
     }
   ]
 }

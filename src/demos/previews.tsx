@@ -24,6 +24,7 @@ import { TestimonialPile } from '@/components/testimonial-pile'
 import { ValidationRingLoop } from '@site/demos/validation-ring-loop'
 import { premotioPreviews } from '@site/demos/premotio-demos'
 import { dockPreviews } from '@site/demos/dock-demos'
+import { busyLabelPreviews } from '@site/demos/busy-label-demos'
 
 function StackedCardsPreview() {
   return <StackLoop items={['01', '02', '03']} />
@@ -309,4 +310,5 @@ export const previews: Record<string, ComponentType> = {
   'stack-loop': StackLoopPreview,
   ...premotioPreviews,
   ...dockPreviews,
+  ...busyLabelPreviews,
 }
